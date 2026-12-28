@@ -1,10 +1,10 @@
 {
-  "version": "20261228-clutch-folder",
-  "catalog": "releases/20261228-clutch-folder/catalog.json",
-  "viewer": "releases/20261228-clutch-folder/js/models-3d.js",
-  "atlas": "releases/20261228-clutch-folder/assets/models3d-preview.webp",
-  "ui": "releases/20261228-clutch-folder/app.js",
-  "style": "releases/20261228-clutch-folder/style.css",
+  "version": "20261228-tele-arm-115",
+  "catalog": "releases/20261228-tele-arm-115/catalog.json",
+  "viewer": "releases/20261228-tele-arm-115/js/models-3d.js",
+  "atlas": "releases/20261228-tele-arm-115/assets/models3d-preview.webp",
+  "ui": "releases/20261228-tele-arm-115/app.js",
+  "style": "releases/20261228-tele-arm-115/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
