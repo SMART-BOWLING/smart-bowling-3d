@@ -1,10 +1,10 @@
 {
-  "version": "20261228-stop-blade-video-refined",
-  "catalog": "releases/20261228-stop-blade-video-refined/catalog.json",
-  "viewer": "releases/20261228-stop-blade-video-refined/js/models-3d.js",
-  "atlas": "releases/20261228-stop-blade-video-refined/assets/models3d-preview.webp",
-  "ui": "releases/20261228-stop-blade-video-refined/app.js",
-  "style": "releases/20261228-stop-blade-video-refined/style.css",
+  "version": "20261228-lateral-drive-arm",
+  "catalog": "releases/20261228-lateral-drive-arm/catalog.json",
+  "viewer": "releases/20261228-lateral-drive-arm/js/models-3d.js",
+  "atlas": "releases/20261228-lateral-drive-arm/assets/models3d-preview.webp",
+  "ui": "releases/20261228-lateral-drive-arm/app.js",
+  "style": "releases/20261228-lateral-drive-arm/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
