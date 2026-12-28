@@ -1,9 +1,14 @@
 {
-  "version": "20261228-triprod-proportions",
-  "catalog": "releases/20261228-triprod-proportions/catalog.json",
-  "viewer": "releases/20261228-triprod-proportions/js/models-3d.js",
-  "atlas": "releases/20261228-triprod-proportions/assets/models3d-preview.webp",
-  "ui": "releases/20261228-triprod-proportions/app.js",
-  "style": "releases/20261228-triprod-proportions/style.css",
-  "count": 151
+  "version": "20261228-working-folder",
+  "catalog": "releases/20261228-working-folder/catalog.json",
+  "viewer": "releases/20261228-working-folder/js/models-3d.js",
+  "atlas": "releases/20261228-working-folder/assets/models3d-preview.webp",
+  "ui": "releases/20261228-working-folder/app.js",
+  "style": "releases/20261228-working-folder/style.css",
+  "count": 151,
+  "working": {
+    "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
+    "key": "sb_publishable_KQoT4zIA2JnrmUBaCJ15Qw_teZx82cd",
+    "ownerHash": "4100c2a7801d30eb2850143893093d5aa8e14b63959095959a293fb48e4b7bb9"
+  }
 }
