@@ -1,10 +1,10 @@
 {
-  "version": "20261228-safety-rod-link",
-  "catalog": "releases/20261228-safety-rod-link/catalog.json",
-  "viewer": "releases/20261228-safety-rod-link/js/models-3d.js",
-  "atlas": "releases/20261228-safety-rod-link/assets/models3d-preview.webp",
-  "ui": "releases/20261228-safety-rod-link/app.js",
-  "style": "releases/20261228-safety-rod-link/style.css",
+  "version": "20261228-cam-follower-stover",
+  "catalog": "releases/20261228-cam-follower-stover/catalog.json",
+  "viewer": "releases/20261228-cam-follower-stover/js/models-3d.js",
+  "atlas": "releases/20261228-cam-follower-stover/assets/models3d-preview.webp",
+  "ui": "releases/20261228-cam-follower-stover/app.js",
+  "style": "releases/20261228-cam-follower-stover/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",

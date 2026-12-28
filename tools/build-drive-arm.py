@@ -32,13 +32,14 @@ def long_section(a,w,lo,hi,d):
          (half,lo+k),(half,hi-k),(half-k,hi),
          (-half+k,hi),(-half,hi-k),(-half,lo+k)]
  return cq.Wire.makePolygon([pt(a,b,t,u,v) for b,t in coords],close=True)
+seat=25.7-(7/16)*25.4*.73;tipShift=seat-3.0
 sections=[(3,26,-20.6,-5.8,3.0),(14,25.0,-20.3,-6.0,3.1),
-          (29,23.1,-18.2,-5.0,3.0),(65,18.0,-13.8,-3.1,2.6),
-          (105,12.8,-8.8,-.5,1.8),(137,9.0,-4.5,2.2,.8),
-          (L-1.5,8.5,-3.0,3.0,.26)]
+          (29,23.1,-18.2+1.2,-5.0+1.2,3.0),(65,18.0,-13.8+5.0,-3.1+5.0,2.6),
+          (105,12.8,-8.8+9.2,-.5+9.2,1.8),(137,9.0,-4.5+12.7,2.2+12.7,.8),
+          (L-1.5,8.5,-3.0+tipShift,3.0+tipShift,.26)]
 long=cq.Solid.makeLoft([long_section(*s) for s in sections],True)
 # Rounded follower eye is an integral boss with a straight clearance bore.
-eye=cq.Workplane('XY').center(*F).circle(4.85).extrude(6).translate((0,0,-3))
+eye=cq.Workplane('XY').center(*F).circle(4.85).extrude(6).translate((0,0,seat-6))
 try:eye=eye.edges('%Circle').fillet(.42)
 except Exception:pass
 eye=eye.val()
@@ -80,7 +81,7 @@ for a,b in [(-19.9-medGrooveWidth,-19.9),(15.6+SPACER_SHIFT,15.6+SPACER_SHIFT+me
 for base,r1,r2,h in [(Y0,12.94,12.76,.3),(Y1-.24,12.76,12.94,.24)]:
  bore=bore.fuse(cq.Solid.makeCone(r1,r2,h,V(float(P[0]),float(P[1]),base),V(0,0,1)))
 shape=shape.cut(bore)
-shape=shape.cut(cq.Workplane('XY').center(*F).circle(2.5).extrude(20).translate((0,0,-8)).val(),
+shape=shape.cut(cq.Workplane('XY').center(*F).circle(2.5).extrude(20).translate((0,0,seat-12)).val(),
                 cq.Workplane('XY').center(*E).circle(3.3).extrude(20).translate((0,0,3+SPACER_SHIFT)).val()).clean()
 assert shape.isValid(),'CAD geometry invalid'
 assert len(shape.Solids())==1
