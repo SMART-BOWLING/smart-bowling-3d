@@ -6,7 +6,9 @@ from pathlib import Path
 import cadquery as cq, numpy as np, math, struct, base64, json, sys
 V=cq.Vector
 P=np.array([7.,-128.]); F=np.array([-148.,-116.]); E=np.array([-4.,-73.])
-Y0=-22.;Y1=17.7
+Y0=-22.;SPACER_L=1.75*25.4*.73
+SPACER_SHIFT=SPACER_L-(11.4-(-15.7)-2*3.95)
+Y1=17.7+SPACER_SHIFT
 def axes(Q):
  u=Q-P;L=np.linalg.norm(u);u/=L;v=np.array([-u[1],u[0]])
  return u,v,L
@@ -66,19 +68,19 @@ except Exception:pass
 short_eye=cq.Workplane('XY').center(*E).circle(6.35).extrude(10).translate((0,0,7.7))
 try:short_eye=short_eye.edges('%Circle').fillet(.55)
 except Exception:pass
-shape=hub.fuse(long,eye,short,short_eye.val()).clean()
+shape=hub.fuse(long,eye,short.translate((0,0,SPACER_SHIFT)),short_eye.val().translate((0,0,SPACER_SHIFT))).clean()
 print("solids",len(shape.Solids()),"volume",round(shape.Volume(),1),flush=True)
 assert len(shape.Solids())==1,'casting must be connected'
 # Actual two bearing seats, two snap-ring grooves and chamfered through bore.
-bore=cq.Workplane('XY').center(*P).circle(12.76).extrude(42).translate((0,0,-23)).val()
-for a,b in [(-21.0,-19.98),(15.6,16.7)]:
+bore=cq.Workplane('XY').center(*P).circle(12.76).extrude(Y1-Y0+2).translate((0,0,Y0-1)).val()
+for a,b in [(-21.0,-19.98),(15.6+SPACER_SHIFT,16.7+SPACER_SHIFT)]:
  bore=bore.fuse(cq.Workplane('XY').center(*P).circle(13.54).extrude(b-a).translate((0,0,a)).val())
 # conical entrance chamfers
 for base,r1,r2,h in [(Y0,12.94,12.76,.3),(Y1-.24,12.76,12.94,.24)]:
  bore=bore.fuse(cq.Solid.makeCone(r1,r2,h,V(float(P[0]),float(P[1]),base),V(0,0,1)))
 shape=shape.cut(bore)
 shape=shape.cut(cq.Workplane('XY').center(*F).circle(2.5).extrude(20).translate((0,0,-8)).val(),
-                cq.Workplane('XY').center(*E).circle(3.3).extrude(20).translate((0,0,3)).val()).clean()
+                cq.Workplane('XY').center(*E).circle(3.3).extrude(20).translate((0,0,3+SPACER_SHIFT)).val()).clean()
 assert shape.isValid(),'CAD geometry invalid'
 assert len(shape.Solids())==1
 # Face-wise normals: rounded cast surfaces remain smooth, broad seats flat.
@@ -104,13 +106,13 @@ assert len(verts)<65536
 data=b''.join(struct.pack('<hhhbbb',*r) for r in verts)+struct.pack('<'+'H'*len(idx),*idx)
 print('mesh',len(verts),len(idx)//3,len(data),flush=True)
 p=Path(sys.argv[1]);s=p.read_text()
-a=s.index('// Outer lateral drive arm:');b=s.index("dcAdd('drivearmcast'",a)
+a=s.index('// Outer lateral drive arm');b=s.index("dcAdd('drivearmcast'",a)
 block='''// Outer lateral drive arm 070006052: one cast body reconstructed from
 // official part/assembly photos, diagram 6-3 and video 00:55, 10:27–10:33.
 // Long recessed web near outer hub mouth, crescent short arm on the opposite
-// end; 1.375-inch bearing seats unchanged. Eye centres follow the same cam
+// end; 1.375-inch bearing bore and outer seat unchanged; length set by 070006064. Eye centres follow the same cam
 // track and the safety-link bracket. Source build: tools/build-drive-arm.py.
-const dcDrivePivot=[7,-128],dcDriveFollower=[-148,-116],dcDriveLink=[-4,-73],dcDriveY0=-22,dcDriveY1=17.7;
+const dcDrivePivot=[7,-128],dcDriveFollower=[-148,-116],dcDriveLink=[-4,-73],dcDriveY0=-22,dcDriveY1=17.7+spacer064DriveShift;
 const driveArmData='''+json.dumps([len(verts),base64.b64encode(data).decode()],separators=(',',':'))+''';
 const dcDriveBody=(()=>{
  const [count,encoded]=driveArmData,alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",bytes=new Uint8Array(Math.floor(encoded.length*3/4));
@@ -127,10 +129,4 @@ const dcDriveBody=(()=>{
 })();
 '''
 s=s[:a]+block+s[b:]
-# Place existing matching follower and short-arm connection on their new seats.
-# No new duplicate hardware and no changes to the cam or support geometry.
-s=s.replace('const dcLinkA=[dcDriveLink[0],-2,dcDriveLink[1]]','const dcLinkA=[dcDriveLink[0],24.55,dcDriveLink[1]]')
-s=s.replace('dcTube(dcRod,...dcDriveLink,-6,7.5,5.7,3.32,dcMach,.27);','dcTube(dcRod,...dcDriveLink,17.8,31.3,5.7,3.32,dcMach,.27);')
-s=s.replace('const dcRodTab=roundContour([[-7,-109],[8,-105],[15,-92],[10,-88],[3,-91],[-2,-98]],1.4);','const dcRodTab=roundContour([[-7,-109],[8,-105],[15,-92],[10,-88],[3,-91],[-2,-98]].map(([x,z])=>[x-2,z+27]),1.4);')
-s=s.replace('dcRoundPlate(dcRod,dcRodTab,[[7,-96,2.5]],5.0,7.3,dcSteel,.14);','dcRoundPlate(dcRod,dcRodTab,[[5,-69,2.5]],28.8,31.1,dcSteel,.14);')
 p.write_text(s)
