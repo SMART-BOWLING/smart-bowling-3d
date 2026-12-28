@@ -82,7 +82,7 @@ for base,r1,r2,h in [(Y0,12.94,12.76,.3),(Y1-.24,12.76,12.94,.24)]:
  bore=bore.fuse(cq.Solid.makeCone(r1,r2,h,V(float(P[0]),float(P[1]),base),V(0,0,1)))
 shape=shape.cut(bore)
 shape=shape.cut(cq.Workplane('XY').center(*F).circle(2.5).extrude(20).translate((0,0,seat-12)).val(),
-                cq.Workplane('XY').center(*E).circle(3.3).extrude(20).translate((0,0,3+SPACER_SHIFT)).val()).clean()
+                cq.Workplane('XY').center(*E).circle((25/64)*25.4*.73/2+.075).extrude(20).translate((0,0,3+SPACER_SHIFT)).val()).clean()
 assert shape.isValid(),'CAD geometry invalid'
 assert len(shape.Solids())==1
 # Face-wise normals: rounded cast surfaces remain smooth, broad seats flat.

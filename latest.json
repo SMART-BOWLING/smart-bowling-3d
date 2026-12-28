@@ -1,10 +1,10 @@
 {
-  "version": "20261228-cam-follower-stover",
-  "catalog": "releases/20261228-cam-follower-stover/catalog.json",
-  "viewer": "releases/20261228-cam-follower-stover/js/models-3d.js",
-  "atlas": "releases/20261228-cam-follower-stover/assets/models3d-preview.webp",
-  "ui": "releases/20261228-cam-follower-stover/app.js",
-  "style": "releases/20261228-cam-follower-stover/style.css",
+  "version": "20261228-special-sleeve-nut",
+  "catalog": "releases/20261228-special-sleeve-nut/catalog.json",
+  "viewer": "releases/20261228-special-sleeve-nut/js/models-3d.js",
+  "atlas": "releases/20261228-special-sleeve-nut/assets/models3d-preview.webp",
+  "ui": "releases/20261228-special-sleeve-nut/app.js",
+  "style": "releases/20261228-special-sleeve-nut/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
