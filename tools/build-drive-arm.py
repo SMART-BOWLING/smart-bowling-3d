@@ -73,8 +73,9 @@ print("solids",len(shape.Solids()),"volume",round(shape.Volume(),1),flush=True)
 assert len(shape.Solids())==1,'casting must be connected'
 # Actual two bearing seats, two snap-ring grooves and chamfered through bore.
 bore=cq.Workplane('XY').center(*P).circle(12.76).extrude(Y1-Y0+2).translate((0,0,Y0-1)).val()
-for a,b in [(-21.0,-19.98),(15.6+SPACER_SHIFT,16.7+SPACER_SHIFT)]:
- bore=bore.fuse(cq.Workplane('XY').center(*P).circle(13.54).extrude(b-a).translate((0,0,a)).val())
+medIn=25.4*.73;medGrooveR=1.461*medIn/2;medGrooveWidth=.056*medIn
+for a,b in [(-19.9-medGrooveWidth,-19.9),(15.6+SPACER_SHIFT,15.6+SPACER_SHIFT+medGrooveWidth)]:
+ bore=bore.fuse(cq.Workplane('XY').center(*P).circle(medGrooveR).extrude(b-a).translate((0,0,a)).val())
 # conical entrance chamfers
 for base,r1,r2,h in [(Y0,12.94,12.76,.3),(Y1-.24,12.76,12.94,.24)]:
  bore=bore.fuse(cq.Solid.makeCone(r1,r2,h,V(float(P[0]),float(P[1]),base),V(0,0,1)))
