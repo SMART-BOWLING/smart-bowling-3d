@@ -1,9 +1,9 @@
 {
-  "version": "20261228-standalone-only",
-  "catalog": "releases/20261228-standalone-only/catalog.json",
-  "viewer": "releases/20261228-standalone-only/js/models-3d.js",
-  "atlas": "releases/20261228-standalone-only/assets/models3d-preview.webp",
-  "ui": "releases/20261228-standalone-only/app.js",
-  "style": "releases/20261228-standalone-only/style.css",
+  "version": "20261228-trip-support-casting",
+  "catalog": "releases/20261228-trip-support-casting/catalog.json",
+  "viewer": "releases/20261228-trip-support-casting/js/models-3d.js",
+  "atlas": "releases/20261228-trip-support-casting/assets/models3d-preview.webp",
+  "ui": "releases/20261228-trip-support-casting/app.js",
+  "style": "releases/20261228-trip-support-casting/style.css",
   "count": 151
 }
