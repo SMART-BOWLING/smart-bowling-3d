@@ -6,30 +6,46 @@ import cadquery as cq
 import numpy as np
 import math, base64, struct, json, sys
 from pathlib import Path
-L=46.355; T=1.9; H=9.271; hole=6.4; SH=8.0
-# Rear corners R1.8, gradual shoulders; U slot R4.7 with parallel walls.
-# Coordinates are developed length, transverse width, sheet thickness.
-w=(cq.Workplane('XY').moveTo(0,-6.2)
- .threePointArc((.527,-7.473),(1.8,-8)).lineTo(24,-8)
- .threePointArc((27,-8.35),(30,-H)).lineTo(44.355,-H)
- .threePointArc((45.769,-8.685),(L,-7.271)).lineTo(L,-6.7)
- .threePointArc((45.769,-5.286),(44.355,-4.7)).lineTo(34.0,-4.7)
- .threePointArc((29.3,0),(34.,4.7)).lineTo(44.355,4.7)
- .threePointArc((45.769,5.286),(L,6.7)).lineTo(L,7.271)
- .threePointArc((45.769,8.685),(44.355,H)).lineTo(30,H)
- .threePointArc((27,8.35),(24,8)).lineTo(1.8,8)
- .threePointArc((.527,7.473),(0,6.2)).close()
+L=41.6; T=2.05; H=9.271; hole=5.8; SH=8.85
+# The profile is broad and nearly rectangular at the bolt pad.
+# The fork has a deep U mouth, broad equal lands with fully rounded tips.
+# Reference: the system's XLi EDGE DISTRIBUTOR maintenance video at
+# 05:53-06:01 (bolt-side outline) and 06:08-06:11 (both contact faces).
+w=(cq.Workplane('XY').moveTo(0,-7.15)
+ .threePointArc((.498,-8.352),(1.7,-8.85)).lineTo(20.5,-8.85)
+ .threePointArc((22.5,-9.0),(24.5,-H)).lineTo(L-2.65,-H)
+ .threePointArc((L-.776,-8.495),(L,-6.621)).lineTo(L,-6.50)
+ .threePointArc((L-.776,-4.626),(L-2.65,-3.85)).lineTo(28.6,-3.85)
+ .threePointArc((24.75,0),(28.6,3.85)).lineTo(L-2.65,3.85)
+ .threePointArc((L-.776,4.626),(L,6.50)).lineTo(L,6.621)
+ .threePointArc((L-.776,8.495),(L-2.65,H)).lineTo(24.5,H)
+ .threePointArc((22.5,9.0),(20.5,8.85)).lineTo(1.7,8.85)
+ .threePointArc((.498,8.352),(0,7.15)).close()
  .moveTo(hole,0).circle(2.64).extrude(T))
-# Round stamped edges very slightly, not a melted/smoothed surface.
-solid=w.edges('not |Z').fillet(.16).val()
-# Raise only the upper fork. Two tangent transitions and a flat contact land.
-# Starts before the furthest bend at the rounded U root.  Keep the common
-# shank undeformed. Split only the bend region into narrow strips.
+solid=w.edges('not |Z').fillet(.23).val()
+# One continuous joggled strip across the WHOLE width. Both contacts
+# are in one terminal plane. The body rises toward the fork in the
+# orthographic video; transition to almost horizontal ends reproduces
+# that silhouette without a twist across the part.
+theta=math.radians(23)
+c=math.cos(theta);sn=math.sin(theta)
+start=21.5; finish=29.5; rise=2.58
 def shift(s,z):
-    if z<=0 or s<=30: return (0.,0.)
-    if s>=37.0: return (2.65,0.)
-    u=(s-30)/7
-    return (2.65*u*u*(3-2*u),2.65*6*u*(1-u)/7)
+    if s<=start:return (0.,0.)
+    if s>=finish:return (rise,0.)
+    u=(s-start)/(finish-start)
+    return (rise*u*u*(3-2*u),rise*6*u*(1-u)/(finish-start))
+def path(s):
+    # integrate a smooth transition from the shank axis to the terminal
+    # land direction (approximately horizontal in the video side view).
+    if s<=start:return (c*(s-hole),sn*(s-hole),c,sn)
+    a=min(s,finish)-start; u=a/(finish-start)
+    I=(finish-start)*(u**3-.5*u**4)
+    Y=c*(start-hole)+c*a+(1-c)*I
+    Z=sn*(start-hole)+sn*(a-I)
+    if s>=finish:return (Y+s-finish,Z,1.,0.)
+    q=u*u*(3-2*u)
+    return (Y,Z,c+(1-c)*q,sn*(1-q))
 def clip(poly, x, le):
     out=[]
     for a,b in zip(poly,poly[1:]+poly[:1]):
@@ -41,9 +57,21 @@ def clip(poly, x, le):
     return out
 def prep(v,n):
     s,z,t=v; ds,d=shift(s,z)
-    # Inverse transpose of the shear, then coordinate permutation.
-    p=np.array([t-T+ds,hole-s,z]); q=np.array([n[2],-n[0]+d*n[2],n[1]])
-    q/=np.linalg.norm(q)
+    yy,zz,dy,dz=path(s)
+    # Orthographic silhouette and common joggle; mounting hole remains fixed.
+    # Calibrate reach after the hole; preserve a truly circular mounting
+    # bore and rigid flat mounting pad. A smooth ramp avoids an extra crease.
+    d0=hole+4.6; ramp=3.0; dS=max(0.,s-d0)
+    if dS<ramp:
+        u=dS/ramp
+        adjust=.18*ramp*(u**3-.5*u**4)
+        slope=.18*u*u*(3-2*u)
+    else:
+        adjust=.18*(dS-ramp/2);slope=.18
+    yy-=adjust;dy-=slope
+    p=np.array([t-T+ds,-yy+z*sn,zz+z*c])
+    J=np.array([[d,0,1],[-dy,sn,0],[dz,c,0]])
+    q=np.linalg.solve(J.T,n);q/=np.linalg.norm(q)
     return p,q
 verts=[]; idx=[]; lookup={}
 def emit(p,n):
@@ -58,7 +86,7 @@ for face in solid.Faces():
     for tri in tris:
         poly=[(vs[i],ns[i]) for i in tri]
         lo=min(v[0][0] for v in poly);hi=max(v[0][0] for v in poly)
-        cuts=[lo-1]+[float(c) for c in np.arange(30,37.001,.35) if lo+1e-7<c<hi-1e-7]+[hi+1]
+        cuts=[lo-1]+[float(c) for c in np.concatenate((np.arange(hole+4.6,hole+7.601,.45),np.arange(start,finish+.001,.35))) if lo+1e-7<c<hi-1e-7]+[hi+1]
         for a,b in zip(cuts,cuts[1:]):
             pp=clip(clip(poly,a,False),b,True)
             if len(pp)<3:continue
@@ -76,8 +104,8 @@ enc=base64.b64encode(data).decode()
 print('mesh',len(verts),len(idx)//3,'triangles',len(data),'bytes')
 p=Path(sys.argv[1]);s=p.read_text(); a=s.index(' // 070006691 is a stamped flat fork:');b=s.index(" add('trip-arm-stop-blade'",a)
 s=s[:a]+''' // 070006691: OEM stamped stop blade. True rounded U-slot, bolt-centred
- // shank, only one prong S-formed, and parallel terminal contact land.
- // Source: OEM WCS-070006691 and WCS-090006668 front/rear photos, manual 6-5,
+ // shank, both broad prongs formed together across one transverse joggle.
+ // Source: actual XLi EDGE DISTRIBUTOR video 05:53–06:11, OEM photos and manual 6-5,
  // official catalogue 2.5 x 1 x .25 in overall envelope; CAD proportions estimated.
  const stopBladeData='''+json.dumps([len(verts),enc],separators=(',',':'))+''';
  const bladeB=(()=>{
@@ -94,5 +122,7 @@ s=s[:a]+''' // 070006691: OEM stamped stop blade. True rounded U-slot, bolt-cent
   return B;
  })();
 '''+s[b:]
-s=s.replace('bladePlaneX:[earNear-1.9,earNear+3.45]','bladePlaneX:[earNear-1.9,earNear+2.65]')
+s=s.replace('bladePlaneX:[earNear-1.9,earNear+3.45]','bladePlaneX:[earNear-2.05,earNear+2.58]')
+s=s.replace('Bseat=[earNear-1.9,earY,earZ]','Bseat=[earNear-2.05,earY,earZ]')
+s=s.replace('bladePlaneX:[earNear-1.9,earNear+2.65]','bladePlaneX:[earNear-2.05,earNear+2.58]')
 p.write_text(s)
