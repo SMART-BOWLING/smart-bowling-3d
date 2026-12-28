@@ -1,10 +1,10 @@
 {
-  "version": "20261228-tele-fastener-sides",
-  "catalog": "releases/20261228-tele-fastener-sides/catalog.json",
-  "viewer": "releases/20261228-tele-fastener-sides/js/models-3d.js",
-  "atlas": "releases/20261228-tele-fastener-sides/assets/models3d-preview.webp",
-  "ui": "releases/20261228-tele-fastener-sides/app.js",
-  "style": "releases/20261228-tele-fastener-sides/style.css",
+  "version": "20261228-drive-retainer",
+  "catalog": "releases/20261228-drive-retainer/catalog.json",
+  "viewer": "releases/20261228-drive-retainer/js/models-3d.js",
+  "atlas": "releases/20261228-drive-retainer/assets/models3d-preview.webp",
+  "ui": "releases/20261228-drive-retainer/app.js",
+  "style": "releases/20261228-drive-retainer/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
