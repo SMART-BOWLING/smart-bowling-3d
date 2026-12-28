@@ -1,10 +1,10 @@
 {
-  "version": "20261228-scoped-assembly-fast",
-  "catalog": "releases/20261228-scoped-assembly-fast/catalog.json",
-  "viewer": "releases/20261228-scoped-assembly-fast/js/models-3d.js",
-  "atlas": "releases/20261228-scoped-assembly-fast/assets/models3d-preview.webp",
-  "ui": "releases/20261228-scoped-assembly-fast/app.js",
-  "style": "releases/20261228-scoped-assembly-fast/style.css",
+  "version": "20261228-clutch-folder",
+  "catalog": "releases/20261228-clutch-folder/catalog.json",
+  "viewer": "releases/20261228-clutch-folder/js/models-3d.js",
+  "atlas": "releases/20261228-clutch-folder/assets/models3d-preview.webp",
+  "ui": "releases/20261228-clutch-folder/app.js",
+  "style": "releases/20261228-clutch-folder/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
