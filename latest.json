@@ -1,9 +1,9 @@
 {
-  "version": "20261228-part-search",
-  "catalog": "releases/20261228-part-search/catalog.json",
-  "viewer": "releases/20261228-part-search/js/models-3d.js",
-  "atlas": "releases/20261228-part-search/assets/models3d-preview.webp",
-  "ui": "releases/20261228-part-search/app.js",
-  "style": "releases/20261228-part-search/style.css",
+  "version": "20261228-triprod-alignment",
+  "catalog": "releases/20261228-triprod-alignment/catalog.json",
+  "viewer": "releases/20261228-triprod-alignment/js/models-3d.js",
+  "atlas": "releases/20261228-triprod-alignment/assets/models3d-preview.webp",
+  "ui": "releases/20261228-triprod-alignment/app.js",
+  "style": "releases/20261228-triprod-alignment/style.css",
   "count": 151
 }

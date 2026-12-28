@@ -7,9 +7,19 @@ import numpy as np
 from pathlib import Path
 import base64, math
 V=cq.Vector
-A=np.array([-1.,0,.18]); A/=np.linalg.norm(A)
+# CAD is built in the rod frame. All three machining axes are parallel.
+# The large bearing near face and the bumper pad remain registered to
+# the original distributor bracket when transformed to world coordinates.
+A=np.array([-1.,0,0.])
+c=1/math.sqrt(1+.18**2); sn=.18*c
+R=np.array([[c,0,sn],[0,1,0],[-sn,0,c]])
 U=np.array([0,-1.,0]); N=np.cross(U,A)
 p=np.array([9.5,52.5,21.11])
+def local(q):return p+R.T@(np.asarray(q)-p)
+bearing=local([35.22,33.7,24.5])
+ear_center=local([27.725,37.5,19.95]); ear_near=ear_center[0]-6.85/2
+ear_z=ear_center[2]
+pad_base=local([48.2,40.5,21.2]); pad_axis=R.T@np.array([0,0,1.])
 def cylinder(base,axis,r,l,fillet=0):
  s=cq.Solid.makeCylinder(r,l,V(*base),V(*axis))
  if fillet:
@@ -34,25 +44,28 @@ w=cq.Workplane('XY',origin=(0,0,z)).polyline(outline).close().extrude(t).val()
 w=bevel(w,[e for e in w.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>4.9],2.0)
 # Soft cast edge, while the entire top and bottom remain exactly planar.
 w=bevel(w,[e for e in w.Edges() if abs(e.Center().z-z)<.01 or abs(e.Center().z-(z+t))<.01],.62)
-large=cylinder([35.22,33.7,24.5],[1,0,0],7.55,10.38,.38)
+large=cylinder(bearing,[1,0,0],7.55,10.38,.38)
 small=cylinder(p,A,5.35,8.6,.38)
 s=fuse(w,large);s=fuse(s,small)
 # D-shaped central bolt eye, continuous broad root into web; analytic arc.
-plane=cq.Plane(origin=(24.3,0,0),xDir=(0,1,0),normal=(1,0,0))
-ear=(cq.Workplane(plane).moveTo(32.45,19.95)
- .threePointArc((37.5,14.90),(42.55,19.95)).lineTo(46.8,26.2)
- .lineTo(43.4,28.6).lineTo(35.0,25.3).close().extrude(6.85).val())
+plane=cq.Plane(origin=(ear_near,0,0),xDir=(0,1,0),normal=(1,0,0))
+ear=(cq.Workplane(plane).moveTo(32.45,ear_z)
+ .threePointArc((37.5,ear_z-5.05),(42.55,ear_z)).lineTo(46.8,26.9)
+ .lineTo(43.4,28.6).lineTo(35.0,26.4).close().extrude(6.85).val())
 # Preserve the mounting faces and round only the casting edge.
-ear=bevel(ear,[e for e in ear.Edges() if abs(e.Center().x-24.3)<.01 or abs(e.Center().x-31.15)<.01],.30)
+ear=bevel(ear,[e for e in ear.Edges() if abs(e.Center().x-ear_near)<.01 or abs(e.Center().x-ear_near-6.85)<.01],.30)
 s=fuse(s,ear)
 # Cast-in stop pad, broad planar connection to back of larger boss.
-pad=cylinder([48.2,40.5,21.2],[0,0,1],2.9,4.75,.25)
-bridge=(cq.Workplane('XY',origin=(0,0,21.8)).polyline([(43.0,37.6),(48.2,37.6),(50.1,40.5),(47.8,43.2),(43.1,42.2)]).close().extrude(4.05).val())
+pad=cylinder(pad_base,pad_axis,2.9,4.75,.25)
+bridge=(cq.Workplane('XY',origin=(0,0,25.1)).polyline([(42.4,37.6),(47.0,37.6),(49.6,40.5),(47.0,43.2),(42.4,42.2)]).close().extrude(4.5).val())
 bridge=bevel(bridge,[e for e in bridge.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>4],.8)
 s=fuse(s,bridge);s=fuse(s,pad)
 # Three exact bore channels, unchanged axes. Exposed end contains opposed slots.
 bearingOD=.628*18.542/2
-s=clean(s.cut(cylinder([32,33.7,24.5],[1,0,0],bearingOD+.055,18),cylinder([21,37.5,19.95],[1,0,0],2.58,13)))
+s=clean(s.cut(cylinder(bearing-np.array([3,0,0]),[1,0,0],bearingOD+.055,17),
+ cylinder([ear_near-3,37.5,ear_z],[1,0,0],2.58,13),
+ cylinder(bearing+np.array([9.53,0,0]),[1,0,0],6.14,2.0)))
+# The bearing lip locks into the shallow counterbore and does not protrude.
 s=clean(s.cut(cylinder(p-2*A,A,2.53,5.03)))
 # Counterbore is a cylinder clipped by two flats, plus matching radial slots.
 key=cylinder(p+3*A,A,3.35,8)
