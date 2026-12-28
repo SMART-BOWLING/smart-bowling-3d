@@ -1,80 +1,95 @@
-"""Visual reconstruction from OEM casting and assembled photographs (manual 6-5).
-All mating axes are inherited from the distributor model; unmeasured exterior proportions are estimates.
+"""CAD boundary-representation reconstruction of the 090-006-665 casting.
+OEM photographs and manual 6-5 give the visual profile. Interface dimensions
+are inherited from the existing distributor model; exterior dimensions estimated.
 """
-import base64, numpy as np, vtk
-from vtk.util.numpy_support import numpy_to_vtk,vtk_to_numpy
+import cadquery as cq
+import numpy as np
 from pathlib import Path
-h=.22
-lo=np.array([-7.,23.,10.]); hi=np.array([55.,62.,36.])
-dims=np.ceil((hi-lo)/h).astype(int)+1
-X,Y,Z=np.ogrid[lo[0]:lo[0]+dims[0]*h:h,lo[1]:lo[1]+dims[1]*h:h,lo[2]:lo[2]+dims[2]*h:h]
-X=X[:dims[0]].astype('f'); Y=Y[:,:dims[1]].astype('f'); Z=Z[:,:,:dims[2]].astype('f')
-def dot(c,a): return (X-c[0])*a[0]+(Y-c[1])*a[1]+(Z-c[2])*a[2]
-def norm(v): return v/np.linalg.norm(v)
-def boxdist(*q):
-    return np.sqrt(sum(np.maximum(x,0)**2 for x in q))+np.minimum(np.maximum.reduce(np.broadcast_arrays(*q)),0)
-def box(c,half,axes=np.eye(3),r=.6):
-    return boxdist(*[abs(dot(c,a))-b+r for a,b in zip(axes,half)])-r
-def cyl(c,a,L,R,r=.35):
-    a=norm(a); t=dot(c,a)
-    d=np.sqrt(np.maximum((X-c[0])**2+(Y-c[1])**2+(Z-c[2])**2-t*t,0))
-    return boxdist(d-R+r,abs(t-L/2)-L/2+r)-r
-def union(a,b,k=.75):
-    if k==0:return np.minimum(a,b)
-    w=np.maximum(k-abs(a-b),0)/k
-    return np.minimum(a,b)-w*w*k*.25
-def web(a,b,w=6.0,t=4.9):
-    a,b=np.array(a),np.array(b); d=norm(b-a); side=norm(np.cross([0,0,1],d)); up=np.cross(d,side)
-    return box((a+b)/2,[np.linalg.norm(b-a)/2+1.0,w/2,t/2],[d,side,up],.87)
-A=norm(np.array([-1.,0,.18])); U=np.array([0,-1.,0]); V=np.cross(U,A)
-p=np.array([9.5,52.5,21.11]); rodL=8.6
-# The large bearing cylinder turns into the broad bent web.
-F=cyl([35.22,33.7,24.5],[1,0,0],10.38,7.55,.46)
-small=cyl(p,A,rodL,5.35,.45)
-F=union(F,small,.45)
-# The two long straight sections are offset by a central cast dogleg.
-# Rounded returns are continuous and attach around the barrel, not to its open face.
-path=[[43.0,37.8,25.5],[42.0,40.9,27.0],[38.0,42.3,27.1],[31.2,42.3,27.1],
-      [28.0,44.5,27.0],[25.0,48.0,26.5],[12.2,48.0,26.5],[8.2,49.0,26.6],[5.0,51.7,25.8],[4.2,52.5,24.5]]
-for a,b in zip(path,path[1:]): F=union(F,web(a,b,6.6,4.9),.95)
-# Central rounded D ear blends into inside of dogleg, with unchanged bolt faces.
-ear=np.array([24.3,37.5,19.95])
-F=union(F,cyl(ear,[1,0,0],6.85,5.05,.45),.95)
-c=np.array([27.725,37.5,19.95]); b=np.array([27.725,44.2,26.6]); d=norm(b-c); u=np.array([1.,0,0]); v=np.cross(u,d)
-F=union(F,box((c+b)/2,[6.85/2,np.linalg.norm(b-c)/2+1.45,4.4],[u,d,v],.66),.95)
-# Integral cast pad at the original bumper contact plane.
-F=union(F,cyl([48.2,40.5,21.2],[0,0,1],4.75,2.9,.30),.85)
-F=union(F,web([43.0,40.0,24.1],[47.7,40.5,24.2],5.9,4.4),.9)
-# Machined channels: bore dimensions and bolt/pivot axes retained.
+import base64, math
+V=cq.Vector
+A=np.array([-1.,0,.18]); A/=np.linalg.norm(A)
+U=np.array([0,-1.,0]); N=np.cross(U,A)
+p=np.array([9.5,52.5,21.11])
+def cylinder(base,axis,r,l,fillet=0):
+ s=cq.Solid.makeCylinder(r,l,V(*base),V(*axis))
+ if fillet:
+  try:s=s.fillet(fillet,[e for e in s.Edges() if e.geomType()=='CIRCLE'])
+  except Exception:pass
+ return s
+def clean(s):return s.clean()
+def fuse(a,b):
+ s=clean(a.fuse(b));assert len(s.Solids())==1,('disconnected',len(s.Solids())); return s
+def bevel(s,edges,r):
+ try:return s.fillet(r,edges)
+ except Exception as e:print('fillet skipped',r,str(e)[:100]);return s
+# Simple, planar, constant-thickness casting web with two straight runs
+# joined by the actual offset dogleg and curled terminal.
+z=24.0; t=5.0
+# Polygon follows the two straight edges of the web. The bends are real
+# circular fillets, not intersecting smoothed boxes.
+outline=[(45.7,36.2),(45.7,41.0),(42.5,45.7),(32.1,45.7),(26.6,51.3),
+         (10.6,51.3),(7.0,54.7),(2.1,54.7),(2.1,49.8),(8.2,44.7),
+         (23.9,44.7),(29.3,39.0),(39.1,39.0),(40.5,36.2)]
+w=cq.Workplane('XY',origin=(0,0,z)).polyline(outline).close().extrude(t).val()
+w=bevel(w,[e for e in w.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>4.9],2.0)
+# Soft cast edge, while the entire top and bottom remain exactly planar.
+w=bevel(w,[e for e in w.Edges() if abs(e.Center().z-z)<.01 or abs(e.Center().z-(z+t))<.01],.62)
+large=cylinder([35.22,33.7,24.5],[1,0,0],7.55,10.38,.38)
+small=cylinder(p,A,5.35,8.6,.38)
+s=fuse(w,large);s=fuse(s,small)
+# D-shaped central bolt eye, continuous broad root into web; analytic arc.
+plane=cq.Plane(origin=(24.3,0,0),xDir=(0,1,0),normal=(1,0,0))
+ear=(cq.Workplane(plane).moveTo(32.45,19.95)
+ .threePointArc((37.5,14.90),(42.55,19.95)).lineTo(46.8,26.2)
+ .lineTo(43.4,28.6).lineTo(35.0,25.3).close().extrude(6.85).val())
+# Preserve the mounting faces and round only the casting edge.
+ear=bevel(ear,[e for e in ear.Edges() if abs(e.Center().x-24.3)<.01 or abs(e.Center().x-31.15)<.01],.30)
+s=fuse(s,ear)
+# Cast-in stop pad, broad planar connection to back of larger boss.
+pad=cylinder([48.2,40.5,21.2],[0,0,1],2.9,4.75,.25)
+bridge=(cq.Workplane('XY',origin=(0,0,21.8)).polyline([(43.0,37.6),(48.2,37.6),(50.1,40.5),(47.8,43.2),(43.1,42.2)]).close().extrude(4.05).val())
+bridge=bevel(bridge,[e for e in bridge.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>4],.8)
+s=fuse(s,bridge);s=fuse(s,pad)
+# Three exact bore channels, unchanged axes. Exposed end contains opposed slots.
 bearingOD=.628*18.542/2
-F=np.maximum(F,-cyl([32,33.7,24.5],[1,0,0],18,bearingOD+.055,.0))
-F=np.maximum(F,-cyl([21,37.5,19.95],[1,0,0],13,2.58,.0))
-T=dot(p,A); u=dot(p,U); v=dot(p,V); radius=np.sqrt(u*u+v*v)
-# Counterbore with two flats toward rod, two opposite radial end slots.
-hole=np.minimum(np.maximum(radius-2.53,np.maximum(-2-T,T-3.03)),
-                np.maximum.reduce(np.broadcast_arrays(radius-3.35,abs(v)-2.99,3.0-T,T-11)))
-slot=np.maximum.reduce(np.broadcast_arrays(abs(v)-1.12,abs(u)-6.2,6.6-T,T-11))
-F=np.maximum(F,-np.minimum(hole,slot))
-F=np.asarray(F,dtype=np.float32)
-im=vtk.vtkImageData();im.SetDimensions(*F.shape);im.SetOrigin(*lo);im.SetSpacing(h,h,h)
-im.GetPointData().SetScalars(numpy_to_vtk(F.ravel(order='F'),deep=True))
-iso=vtk.vtkFlyingEdges3D();iso.SetInputData(im);iso.SetValue(0,0);iso.ComputeNormalsOff();iso.Update()
-mesh=iso.GetOutput(); conn=vtk.vtkPolyDataConnectivityFilter();conn.SetInputData(mesh);conn.SetExtractionModeToAllRegions();conn.Update()
-print('connected regions',conn.GetNumberOfExtractedRegions(),'raw triangles',mesh.GetNumberOfCells())
-assert conn.GetNumberOfExtractedRegions()==1
-# Reduce mesh size while preserving its single watertight topology.
-dec=vtk.vtkQuadricDecimation();dec.SetInputData(mesh);dec.SetTargetReduction(max(0,1-6500/mesh.GetNumberOfCells()));dec.VolumePreservationOn();dec.Update()
-out=dec.GetOutput()
-edges=vtk.vtkFeatureEdges();edges.SetInputData(out);edges.BoundaryEdgesOn();edges.NonManifoldEdgesOn();edges.FeatureEdgesOff();edges.ManifoldEdgesOff();edges.Update()
-print('boundary/nonmanifold',edges.GetOutput().GetNumberOfCells());assert edges.GetOutput().GetNumberOfCells()==0
-n=vtk.vtkPolyDataNormals();n.SetInputData(out);n.ConsistencyOn();n.AutoOrientNormalsOn();n.SplittingOff();n.Update(); out=n.GetOutput()
-verts=vtk_to_numpy(out.GetPoints().GetData()); normals=vtk_to_numpy(out.GetPointData().GetNormals())
-faces=vtk_to_numpy(out.GetPolys().GetConnectivityArray()).reshape(-1,3)
-assert len(verts)<65535
-packed=np.empty((len(verts),9),dtype=np.uint8)
-packed[:,:6]=np.rint(verts*100).astype('<i2').view('u1').reshape(-1,6)
-packed[:,6:]=np.rint(normals*127).astype('i1').view('u1')
-data=base64.b64encode(packed.tobytes()+faces.astype('<u2').tobytes()).decode()
+s=clean(s.cut(cylinder([32,33.7,24.5],[1,0,0],bearingOD+.055,18),cylinder([21,37.5,19.95],[1,0,0],2.58,13)))
+s=clean(s.cut(cylinder(p-2*A,A,2.53,5.03)))
+# Counterbore is a cylinder clipped by two flats, plus matching radial slots.
+key=cylinder(p+3*A,A,3.35,8)
+pl=cq.Plane(origin=V(*(p+3*A)),xDir=V(*U),normal=V(*A))
+# Note local y points opposite N; the two flats and slots are symmetric.
+flat=(cq.Workplane(pl).rect(15,5.98).extrude(8).val())
+key=key.intersect(flat)
+slotpl=cq.Plane(origin=V(*(p+6.6*A)),xDir=V(*U),normal=V(*A))
+slot=cq.Workplane(slotpl).rect(12.4,2.24).extrude(4.4).val()
+s=clean(s.cut(key,slot))
+assert s.isValid() and len(s.Solids())==1
+print('valid CAD solid:',s.Volume(),'faces',len(s.Faces()))
+# Tessellate analytic faces individually and calculate face normals on surfaces.
+# This keeps flat planes truly flat and smooth cylinders truly round, without
+# interpolation across machined edges.
+verts=[]; normals=[]; triangles=[]; lookup={}
+for face in s.Faces():
+ points,tri=face.tessellate(.055,.25)
+ index=[]
+ for v in points:
+  xyz=np.array(v.toTuple()); n=np.array(face.normalAt(v).toTuple());n/=np.linalg.norm(n)
+  k=tuple(np.rint(xyz*100).astype(int))+tuple(np.rint(n*127).astype(int))
+  if k not in lookup:
+   lookup[k]=len(verts);verts.append(xyz);normals.append(n)
+  index.append(lookup[k])
+ for tri0 in tri:
+  a,b,c=[index[i] for i in tri0]
+  if a==b or b==c or a==c:continue
+  if np.dot(np.cross(verts[b]-verts[a],verts[c]-verts[a]),normals[a]+normals[b]+normals[c])<0:b,c=c,b
+  triangles.append((a,b,c))
+verts=np.array(verts);normals=np.array(normals);triangles=np.array(triangles)
+print('raw vertex count',len(verts));assert len(verts)<65535
+q=np.empty((len(verts),9),dtype=np.uint8)
+q[:,:6]=np.rint(verts*100).astype('<i2').view('u1').reshape(-1,6)
+q[:,6:]=np.rint(normals*127).astype('i1').view('u1')
+data=base64.b64encode(q.tobytes()+triangles.astype('<u2').tobytes()).decode()
 Path('trip-cast-data.json').write_text(f'[{len(verts)},"{data}"]')
-np.savez('trip-cast-mesh.npz',verts=verts,normals=normals,faces=faces)
-print('vertices',len(verts),'triangles',len(faces),'base64',len(data))
+np.savez('trip-cast-mesh.npz',verts=verts,normals=normals,faces=triangles)
+cq.exporters.export(s,'trip-support.step')
+print('vertices',len(verts),'triangles',len(triangles),'base64',len(data))
