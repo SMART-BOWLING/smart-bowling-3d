@@ -1,9 +1,9 @@
 {
-  "version": "20261228-triprod-alignment",
-  "catalog": "releases/20261228-triprod-alignment/catalog.json",
-  "viewer": "releases/20261228-triprod-alignment/js/models-3d.js",
-  "atlas": "releases/20261228-triprod-alignment/assets/models3d-preview.webp",
-  "ui": "releases/20261228-triprod-alignment/app.js",
-  "style": "releases/20261228-triprod-alignment/style.css",
+  "version": "20261228-triprod-proportions",
+  "catalog": "releases/20261228-triprod-proportions/catalog.json",
+  "viewer": "releases/20261228-triprod-proportions/js/models-3d.js",
+  "atlas": "releases/20261228-triprod-proportions/assets/models3d-preview.webp",
+  "ui": "releases/20261228-triprod-proportions/app.js",
+  "style": "releases/20261228-triprod-proportions/style.css",
   "count": 151
 }
