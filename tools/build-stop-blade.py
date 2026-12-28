@@ -11,16 +11,16 @@ L=41.6; T=2.05; H=9.271; hole=5.8; SH=8.85
 # The fork has a deep U mouth, broad equal lands with fully rounded tips.
 # Reference: the system's XLi EDGE DISTRIBUTOR maintenance video at
 # 05:53-06:01 (bolt-side outline) and 06:08-06:11 (both contact faces).
-w=(cq.Workplane('XY').moveTo(0,-7.15)
- .threePointArc((.498,-8.352),(1.7,-8.85)).lineTo(20.5,-8.85)
- .threePointArc((22.5,-9.0),(24.5,-H)).lineTo(L-2.65,-H)
- .threePointArc((L-.776,-8.495),(L,-6.621)).lineTo(L,-6.50)
- .threePointArc((L-.776,-4.626),(L-2.65,-3.85)).lineTo(28.6,-3.85)
- .threePointArc((24.75,0),(28.6,3.85)).lineTo(L-2.65,3.85)
- .threePointArc((L-.776,4.626),(L,6.50)).lineTo(L,6.621)
- .threePointArc((L-.776,8.495),(L-2.65,H)).lineTo(24.5,H)
- .threePointArc((22.5,9.0),(20.5,8.85)).lineTo(1.7,8.85)
- .threePointArc((.498,8.352),(0,7.15)).close()
+w=(cq.Workplane('XY').moveTo(-2.87842,-6.62483)
+ .threePointArc((-2.73983,-8.13310),(-1.40561,-8.85)).lineTo(20.5,-8.85)
+ .threePointArc((22.5,-9.0),(24.5,-H)).lineTo(L-1.8,-H)
+ .threePointArc((L-.527,-H+.527),(L,-H+1.8)).lineTo(L,-5.65)
+ .threePointArc((L-.527,-4.377),(L-1.8,-3.85)).lineTo(28.6,-3.85)
+ .threePointArc((24.75,0),(28.6,3.85)).lineTo(L-1.8,3.85)
+ .threePointArc((L-.527,4.377),(L,5.65)).lineTo(L,H-1.8)
+ .threePointArc((L-.527,H-.527),(L-1.8,H)).lineTo(24.5,H)
+ .threePointArc((22.5,9.0),(20.5,8.85)).lineTo(4.74927,8.85)
+ .threePointArc((3.86617,8.58422),(3.27647,7.87517)).close()
  .moveTo(hole,0).circle(2.64).extrude(T))
 solid=w.edges('not |Z').fillet(.23).val()
 # One continuous joggled strip across the WHOLE width. Both contacts
