@@ -1,10 +1,10 @@
 {
-  "version": "20261228-working-folder",
-  "catalog": "releases/20261228-working-folder/catalog.json",
-  "viewer": "releases/20261228-working-folder/js/models-3d.js",
-  "atlas": "releases/20261228-working-folder/assets/models3d-preview.webp",
-  "ui": "releases/20261228-working-folder/app.js",
-  "style": "releases/20261228-working-folder/style.css",
+  "version": "20261228-stop-blade",
+  "catalog": "releases/20261228-stop-blade/catalog.json",
+  "viewer": "releases/20261228-stop-blade/js/models-3d.js",
+  "atlas": "releases/20261228-stop-blade/assets/models3d-preview.webp",
+  "ui": "releases/20261228-stop-blade/app.js",
+  "style": "releases/20261228-stop-blade/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
