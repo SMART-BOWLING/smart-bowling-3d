@@ -1,9 +1,9 @@
 {
-  "version": "20261228-trip-support-cad",
-  "catalog": "releases/20261228-trip-support-cad/catalog.json",
-  "viewer": "releases/20261228-trip-support-cad/js/models-3d.js",
-  "atlas": "releases/20261228-trip-support-cad/assets/models3d-preview.webp",
-  "ui": "releases/20261228-trip-support-cad/app.js",
-  "style": "releases/20261228-trip-support-cad/style.css",
+  "version": "20261228-part-search",
+  "catalog": "releases/20261228-part-search/catalog.json",
+  "viewer": "releases/20261228-part-search/js/models-3d.js",
+  "atlas": "releases/20261228-part-search/assets/models3d-preview.webp",
+  "ui": "releases/20261228-part-search/app.js",
+  "style": "releases/20261228-part-search/style.css",
   "count": 151
 }
