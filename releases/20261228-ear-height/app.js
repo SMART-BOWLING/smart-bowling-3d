@@ -16,10 +16,9 @@ function loadModel3d(){
  if(!model3dPromise)model3dPromise=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=bundle.viewer;tag.onload=()=>window.smbManual3d?resolve(window.smbManual3d):reject(Error('Модуль недоступен'));tag.onerror=()=>{tag.remove();reject(Error('Не удалось открыть 3D-модели'))};document.head.append(tag)}).catch(e=>{model3dPromise=null;throw e});
  return model3dPromise;
 }
-function goManuals(){location.href='https://smart-bowling.github.io/smart-maintenance-bowling-/#manuals'}
 function render(){const bar=$('crumbs');bar.replaceChildren();const add=(label,fn)=>{if(bar.children.length)bar.append(node('span','sep','›'));const a=node(fn?'button':'span',fn?'':'current',label);if(fn)a.onclick=fn;bar.append(a)};
- add('Мануалы',goManuals);add('3D-модели',model3dStage==='viewer'?()=>model3dNavigate('distributor'):null);if(model3dStage==='viewer')add(model3dLabel());bar.scrollLeft=bar.scrollWidth;
- $('close3d').innerHTML=closeIcon;$('close3d').onclick=model3dBack;renderModel3d();
+ add('3D-модели',model3dStage==='viewer'?()=>model3dNavigate('distributor'):null);if(model3dStage==='viewer')add(model3dLabel());bar.scrollLeft=bar.scrollWidth;
+ $('close3d').innerHTML=closeIcon;$('close3d').hidden=model3dStage!=='viewer';$('close3d').onclick=model3dBack;renderModel3d();
 }
 function saveRoute(){let h=model3dStage==='viewer'?(model3dSelection==='selection'?'selection='+model3dViewParts.join(','):'part='+model3dSelection):'';history.replaceState(null,'',location.pathname+location.search+(h?'#'+h:''))}
 function model3dNavigate(stage){
@@ -28,7 +27,7 @@ function model3dNavigate(stage){
  
  unloadModel3d();model3dStage=stage==='viewer'?'viewer':'distributor';render();$('workspace').scrollTop=model3dListScroll(stage);saveRoute();
 }
-function model3dBack(){if(model3dStage==='viewer')model3dNavigate('distributor');else goManuals()}
+function model3dBack(){if(model3dStage==='viewer')model3dNavigate('distributor')}
 function model3dOpenViewer(id,selectedIds=[]){
  if(!model3dActive||!canModel3d())return;
  const ids=[...new Set(selectedIds.filter(x=>x!=='assembly'&&model3dById(x)))];
@@ -94,5 +93,5 @@ function renderModel3d(){
 }
 
  const params=new URLSearchParams(location.hash.slice(1));const p=params.get('part')||new URLSearchParams(location.search).get('part');const ids=(params.get('selection')||'').split(',').filter(id=>id!=='assembly'&&model3dById(id));const part=model3dById(p)||model3dCatalog.find(x=>x.code===p);
- $('menuButton').onclick=goManuals;if(ids.length>1){model3dStage='viewer';model3dSelection='selection';model3dViewParts=ids;model3dChecked=new Set(ids)}else if(part){model3dStage='viewer';model3dSelection=part.id}render();
+ if(ids.length>1){model3dStage='viewer';model3dSelection='selection';model3dViewParts=ids;model3dChecked=new Set(ids)}else if(part){model3dStage='viewer';model3dSelection=part.id}render();
 })();
