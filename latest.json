@@ -1,10 +1,10 @@
 {
-  "version": "20261228-3d-google-login",
-  "catalog": "releases/20261228-3d-google-login/catalog.json",
-  "viewer": "releases/20261228-3d-google-login/js/models-3d.js",
-  "atlas": "releases/20261228-3d-google-login/assets/models3d-preview.webp",
-  "ui": "releases/20261228-3d-google-login/app.js",
-  "style": "releases/20261228-3d-google-login/style.css",
+  "version": "20261228-tele-fastener-sides",
+  "catalog": "releases/20261228-tele-fastener-sides/catalog.json",
+  "viewer": "releases/20261228-tele-fastener-sides/js/models-3d.js",
+  "atlas": "releases/20261228-tele-fastener-sides/assets/models3d-preview.webp",
+  "ui": "releases/20261228-tele-fastener-sides/app.js",
+  "style": "releases/20261228-tele-fastener-sides/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
