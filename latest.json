@@ -1,0 +1,9 @@
+{
+  "version": "20261228-ear-height",
+  "catalog": "releases/20261228-ear-height/catalog.json",
+  "viewer": "releases/20261228-ear-height/js/models-3d.js",
+  "atlas": "releases/20261228-ear-height/assets/models3d-preview.webp",
+  "ui": "releases/20261228-ear-height/app.js",
+  "style": "releases/20261228-ear-height/style.css",
+  "count": 151
+}
