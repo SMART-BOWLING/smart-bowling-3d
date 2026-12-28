@@ -1,10 +1,10 @@
 {
-  "version": "20261228-retaining-ring-600",
-  "catalog": "releases/20261228-retaining-ring-600/catalog.json",
-  "viewer": "releases/20261228-retaining-ring-600/js/models-3d.js",
-  "atlas": "releases/20261228-retaining-ring-600/assets/models3d-preview.webp",
-  "ui": "releases/20261228-retaining-ring-600/app.js",
-  "style": "releases/20261228-retaining-ring-600/style.css",
+  "version": "20261228-safety-rod-link",
+  "catalog": "releases/20261228-safety-rod-link/catalog.json",
+  "viewer": "releases/20261228-safety-rod-link/js/models-3d.js",
+  "atlas": "releases/20261228-safety-rod-link/assets/models3d-preview.webp",
+  "ui": "releases/20261228-safety-rod-link/app.js",
+  "style": "releases/20261228-safety-rod-link/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
