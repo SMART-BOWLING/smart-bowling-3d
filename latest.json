@@ -1,10 +1,10 @@
 {
-  "version": "20261228-drive-retainer",
-  "catalog": "releases/20261228-drive-retainer/catalog.json",
-  "viewer": "releases/20261228-drive-retainer/js/models-3d.js",
-  "atlas": "releases/20261228-drive-retainer/assets/models3d-preview.webp",
-  "ui": "releases/20261228-drive-retainer/app.js",
-  "style": "releases/20261228-drive-retainer/style.css",
+  "version": "20261228-drive-retainer-slots",
+  "catalog": "releases/20261228-drive-retainer-slots/catalog.json",
+  "viewer": "releases/20261228-drive-retainer-slots/js/models-3d.js",
+  "atlas": "releases/20261228-drive-retainer-slots/assets/models3d-preview.webp",
+  "ui": "releases/20261228-drive-retainer-slots/app.js",
+  "style": "releases/20261228-drive-retainer-slots/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
