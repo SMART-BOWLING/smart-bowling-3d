@@ -1,0 +1,28 @@
+{
+  "part": "070-006-672",
+  "source": "User-directed iterative screenshots and OEM photo and drawing (p6-8)",
+  "changes": [
+    "coplanar T-joints, single web, approved relative sleeve offsets",
+    "integral clamp boss, spring hook and bumper eye",
+    "fit OEM tube model to casting: right flush, left 5 model units exposed; shaft aligned through tube bushings",
+    "working folder 8 positions including 070-006-683"
+  ],
+  "verified": {
+    "nodeLowStack": 512,
+    "javascriptCoreMount": "function",
+    "finiteSelectedMeshes": true,
+    "sampledCastTubeInteriorHits": 0,
+    "workingFolderCodes": [
+      "070-006-661",
+      "070-006-659",
+      "070-006-835",
+      "090-004-110",
+      "840-040-002",
+      "070-006-029",
+      "070-006-672",
+      "070-006-683"
+    ],
+    "catalogCount": 151
+  },
+  "limitations": "Owner-approved working-stage subassembly. Exact unlabelled dimensions estimated; full distributor guide rods, pulley, belt and other hardware are not yet refitted to revised casting."
+}
