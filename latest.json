@@ -1,10 +1,10 @@
 {
-  "version": "20261230-main-cast-bore-ribs",
-  "catalog": "releases/20261230-main-cast-bore-ribs/catalog.json",
-  "viewer": "releases/20261230-main-cast-bore-ribs/js/models-3d.js",
-  "atlas": "releases/20261230-main-cast-bore-ribs/assets/models3d-preview.webp",
-  "ui": "releases/20261230-main-cast-bore-ribs/app.js",
-  "style": "releases/20261230-main-cast-bore-ribs/style.css",
+  "version": "20261230-trip-rod-eye",
+  "catalog": "releases/20261230-trip-rod-eye/catalog.json",
+  "viewer": "releases/20261230-trip-rod-eye/js/models-3d.js",
+  "atlas": "releases/20261230-trip-rod-eye/assets/models3d-preview.webp",
+  "ui": "releases/20261230-trip-rod-eye/app.js",
+  "style": "releases/20261230-trip-rod-eye/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
