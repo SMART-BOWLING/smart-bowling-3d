@@ -1,10 +1,10 @@
 {
-  "version": "20261228-photo-archive-entry",
-  "catalog": "releases/20261228-photo-archive-entry/catalog.json",
-  "viewer": "releases/20261228-photo-archive-entry/js/models-3d.js",
-  "atlas": "releases/20261228-photo-archive-entry/assets/models3d-preview.webp",
-  "ui": "releases/20261228-photo-archive-entry/app.js",
-  "style": "releases/20261228-photo-archive-entry/style.css",
+  "version": "20261229-front-arm-inset",
+  "catalog": "releases/20261229-front-arm-inset/catalog.json",
+  "viewer": "releases/20261229-front-arm-inset/js/models-3d.js",
+  "atlas": "releases/20261229-front-arm-inset/assets/models3d-preview.webp",
+  "ui": "releases/20261229-front-arm-inset/app.js",
+  "style": "releases/20261229-front-arm-inset/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
