@@ -1,10 +1,10 @@
 {
-  "version": "20261229-live-rear-guides",
-  "catalog": "releases/20261229-live-rear-guides/catalog.json",
-  "viewer": "releases/20261229-live-rear-guides/js/models-3d.js",
-  "atlas": "releases/20261229-live-rear-guides/assets/models3d-preview.webp",
-  "ui": "releases/20261229-live-rear-guides/app.js",
-  "style": "releases/20261229-live-rear-guides/style.css",
+  "version": "20261229-working-live-sync",
+  "catalog": "releases/20261229-working-live-sync/catalog.json",
+  "viewer": "releases/20261229-working-live-sync/js/models-3d.js",
+  "atlas": "releases/20261229-working-live-sync/assets/models3d-preview.webp",
+  "ui": "releases/20261229-working-live-sync/app.js",
+  "style": "releases/20261229-working-live-sync/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
