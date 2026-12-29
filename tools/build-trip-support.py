@@ -20,12 +20,12 @@ def local(q):return anchor+R.T@(np.asarray(q)-anchor)
 # eyes were too short. Keep the big pivot and pad on their existing
 # bracket; move the rod socket down the rod axis, not off-axis.
 rod_extension=20.0
-ear_shift=np.array([-9.0,-4.5,-1.7])
+ear_shift=np.array([-9.0,3.0,-1.2])
 p=anchor+np.array([-rod_extension,0,0])
 bearing=local([35.22,33.7,24.5])
 ear_center=local([27.725,37.5,19.95])+ear_shift; ear_near=ear_center[0]-6.85/2
 ear_z=ear_center[2]; ear_y=ear_center[1]
-pad_base=local([43.12,42.0,21.2]); pad_axis=R.T@np.array([0,0,1.])
+pad_base=local([46.4,46.0,21.2]); pad_axis=R.T@np.array([0,0,1.])
 def cylinder(base,axis,r,l,fillet=0):
  s=cq.Solid.makeCylinder(r,l,V(*base),V(*axis))
  if fillet:
@@ -56,7 +56,7 @@ w=bevel(w,[e for e in w.Edges() if abs(e.Center().z-z)<.01 or abs(e.Center().z-(
 def slab(x0,x1):
  return cq.Workplane('XY').box(x1-x0,100,100).translate(((x0+x1)/2,40,25)).val()
 lo_x,hi_x=17.,25.
-raise_z=4.7
+raise_z=10.3
 k=raise_z/(hi_x-lo_x)
 low=w.intersect(slab(-30,lo_x))
 mid=w.intersect(slab(lo_x,hi_x)).transformGeometry(cq.Matrix([[1,0,0,0],[0,1,0,0],[k,0,1,-k*lo_x],[0,0,0,1]]))
@@ -66,20 +66,22 @@ w=bevel(w,[e for e in w.Edges() if min(abs(e.Center().x-lo_x),abs(e.Center().x-h
 assert w.isValid()
 large=cylinder(bearing,[1,0,0],7.55,10.38,.38)
 small=cylinder(p,A,5.35,8.6,.38)
-s=fuse(w,large);s=fuse(s,small)
+connect=(cq.Workplane('XY',origin=(0,0,29)).polyline([(38.0,36.5),(43.8,36.5),(44.6,41.2),(39.1,42.4)]).close().extrude(7.2).val())
+connect=bevel(connect,[e for e in connect.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>6.9],.8)
+s=fuse(w,connect);s=fuse(s,large);s=fuse(s,small)
 # D-shaped central bolt eye, continuous broad root into web; analytic arc.
 # The middle lug is a long integral tapered eye, not a stub cylinder.
 plane=cq.Plane(origin=(ear_near,0,0),xDir=(0,1,0),normal=(1,0,0))
 ear=(cq.Workplane(plane).moveTo(ear_y-5.05,ear_z)
  .threePointArc((ear_y,ear_z-5.05),(ear_y+5.05,ear_z))
- .lineTo(48.0,26.9).lineTo(45.9,28.7).lineTo(39.1,28.7)
+ .lineTo(48.0,29.4).lineTo(45.9,31.3).lineTo(39.1,31.3)
  .lineTo(ear_y-4.3,ear_z+3.5).close().extrude(6.85).val())
 # Preserve the mounting faces and round only the casting edge.
 ear=bevel(ear,[e for e in ear.Edges() if abs(e.Center().x-ear_near)<.01 or abs(e.Center().x-ear_near-6.85)<.01],.30)
 s=fuse(s,ear)
 # Cast-in stop pad, broad planar connection to back of larger boss.
 pad=cylinder(pad_base,pad_axis,3.8,4.75,.35)
-bridge=(cq.Workplane('XY',origin=(0,0,28.0)).polyline([(39.5,38.0),(43.6,38.0),(46.2,41.8),(43.8,45.5),(39.5,43.0)]).close().extrude(4.5).val())
+bridge=(cq.Workplane('XY',origin=(0,0,28.0)).polyline([(39.5,38.0),(43.6,38.0),(46.2,41.8),(46.2,47.0),(39.5,46.5),(39.5,43.0)]).close().extrude(9.5).val())
 bridge=bevel(bridge,[e for e in bridge.Edges() if e.geomType()=='LINE' and abs((e.endPoint()-e.startPoint()).z)>4],.8)
 s=fuse(s,bridge);s=fuse(s,pad)
 # Three exact bore channels, unchanged axes. Exposed end contains opposed slots.
@@ -98,6 +100,16 @@ key=key.intersect(flat)
 slotpl=cq.Plane(origin=V(*(p+7.15*A)),xDir=V(*U),normal=V(*A))
 slot=cq.Workplane(slotpl).rect(12.4,2.05).extrude(3.85).val()
 s=clean(s.cut(key,slot))
+stock=cq.Workplane('XY').box(30,20,40).translate((-20,67.25,25)).val()
+s=clean(s.cut(stock))
+# Dress the back edge of the pivot boss outside the bearing bore to
+# remove the last contact with the stamped mounting flange.
+clear=(cq.Workplane('XY').box(2.0,2.2,3.2).edges().fillet(.25).translate(tuple(local([34.3,40.0,21.0]))).val())
+s=clean(s.cut(clear))
+# The forked plate seats against the machined middle lug. Trim the
+# protruding web shoulder on that same plane, not the plate or the bore.
+blade_relief=cq.Workplane('XY').box(ear_near-10.5+0.075,7.4,6.8).translate(((ear_near+10.5+.075)/2,46,27.4)).val()
+s=clean(s.cut(blade_relief))
 assert s.isValid() and len(s.Solids())==1
 print('valid CAD solid:',s.Volume(),'faces',len(s.Faces()))
 # Tessellate analytic faces individually and calculate face normals on surfaces.

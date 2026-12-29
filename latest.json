@@ -1,10 +1,10 @@
 {
-  "version": "20261230-trip-rod-eye",
-  "catalog": "releases/20261230-trip-rod-eye/catalog.json",
-  "viewer": "releases/20261230-trip-rod-eye/js/models-3d.js",
-  "atlas": "releases/20261230-trip-rod-eye/assets/models3d-preview.webp",
-  "ui": "releases/20261230-trip-rod-eye/app.js",
-  "style": "releases/20261230-trip-rod-eye/style.css",
+  "version": "20261230-trip-support-fit",
+  "catalog": "releases/20261230-trip-support-fit/catalog.json",
+  "viewer": "releases/20261230-trip-support-fit/js/models-3d.js",
+  "atlas": "releases/20261230-trip-support-fit/assets/models3d-preview.webp",
+  "ui": "releases/20261230-trip-support-fit/app.js",
+  "style": "releases/20261230-trip-support-fit/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
