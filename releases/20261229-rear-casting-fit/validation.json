@@ -1,0 +1,30 @@
+{
+  "part": "070-006-672",
+  "sources": [
+    "OEM full photo WCS-070006672.jpg",
+    "QubicaAMF XLi EDGE Distributor 400-088-121 p6-8",
+    "OEM training video 4:28-4:44",
+    "owner diagrams and photograph"
+  ],
+  "changes": [
+    "extend two transverse tube seats; ensure tube fits",
+    "relocate clamp and bumper to rocker side, spring stop opposite",
+    "shift guide socket centres along unchanged rail axes; restore two cross holes and continuous cast cheeks",
+    "translate existing mating clamp, nut and bumper; no new catalogue entries or working selection changes"
+  ],
+  "verified": {
+    "nodeLowStack": 512,
+    "javaScriptCoreExport": "function",
+    "finiteMeshes": true,
+    "selectedOtherSixGeometryUnchanged": true,
+    "changedMeshKeys": [
+      "rc-cast",
+      "rc-clamp",
+      "rc-keps",
+      "rc-bumper"
+    ],
+    "sampledCastTubeAndPulleyInteriorHits": 0,
+    "catalogCount": 151
+  },
+  "limitations": "Unlabelled geometry is estimated from drawing and photographs, not machining dimensions. Sampled collision test, not full motion cycle; iPhone GPU rendering not tested."
+}

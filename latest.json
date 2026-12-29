@@ -1,10 +1,10 @@
 {
-  "version": "20261229-ios-stack-fix",
-  "catalog": "releases/20261229-ios-stack-fix/catalog.json",
-  "viewer": "releases/20261229-ios-stack-fix/js/models-3d.js",
-  "atlas": "releases/20261229-ios-stack-fix/assets/models3d-preview.webp",
-  "ui": "releases/20261229-ios-stack-fix/app.js",
-  "style": "releases/20261229-ios-stack-fix/style.css",
+  "version": "20261229-rear-casting-fit",
+  "catalog": "releases/20261229-rear-casting-fit/catalog.json",
+  "viewer": "releases/20261229-rear-casting-fit/js/models-3d.js",
+  "atlas": "releases/20261229-rear-casting-fit/assets/models3d-preview.webp",
+  "ui": "releases/20261229-rear-casting-fit/app.js",
+  "style": "releases/20261229-rear-casting-fit/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
