@@ -1,0 +1,28 @@
+{
+  "status": "approximate static reference pose, not OEM engineering drawing",
+  "sources": [
+    "QubicaAMF 400-088-121 (2012), pp. 6-2, 6-3, 6-8; sections 2.5, 2.8, 2.9",
+    "QubicaAMF XLi EDGE Distributor video 2:00, 5:25–5:40, 10:27–10:33",
+    "QubicaAMF eShop photos 070006052, 070006672, 070006029, 088005115, 088005114BG, 088005117, 070006015, 070006016"
+  ],
+  "pose": {
+    "angleDeg": -26.34,
+    "carriageSlideModelUnits": 67.19363515169728,
+    "linkLengthModelUnits": 42,
+    "linkJointClosureErrorModelUnits": "< 0.000001",
+    "armSpacerSeat": 50.3,
+    "rollerRaceMinY": 32.661922,
+    "camRimMaxY": 32.15,
+    "innerCamTrackMaxY": 36.35
+  },
+  "verification": [
+    "JS syntax and geometry generation successful; all exported mesh coordinates finite",
+    "sampled vertices, edge midpoints, face centroids: no intersections in tested belt/casting corridor or gear body with drive/tele-arm hardware",
+    "front rollers aligned pairwise, inclined flange approximately 30 degrees based on owner sketch and OEM photos"
+  ],
+  "limits": [
+    "No measured CAD dimensions; exact casting profiles remain estimated",
+    "No proof of collision-free motion over all ten index positions; animation not yet verified",
+    "Sampling is not exhaustive continuous triangle collision detection"
+  ]
+}

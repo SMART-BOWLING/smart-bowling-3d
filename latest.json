@@ -1,10 +1,10 @@
 {
-  "version": "20261229-trip-arm-incline",
-  "catalog": "releases/20261229-trip-arm-incline/catalog.json",
-  "viewer": "releases/20261229-trip-arm-incline/js/models-3d.js",
-  "atlas": "releases/20261229-trip-arm-incline/assets/models3d-preview.webp",
-  "ui": "releases/20261229-trip-arm-incline/app.js",
-  "style": "releases/20261229-trip-arm-incline/style.css",
+  "version": "20261229-distributor-joints",
+  "catalog": "releases/20261229-distributor-joints/catalog.json",
+  "viewer": "releases/20261229-distributor-joints/js/models-3d.js",
+  "atlas": "releases/20261229-distributor-joints/assets/models3d-preview.webp",
+  "ui": "releases/20261229-distributor-joints/app.js",
+  "style": "releases/20261229-distributor-joints/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
