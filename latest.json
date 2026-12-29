@@ -1,10 +1,10 @@
 {
-  "version": "20261230-support-cast-profile",
-  "catalog": "releases/20261230-support-cast-profile/catalog.json",
-  "viewer": "releases/20261230-support-cast-profile/js/models-3d.js",
-  "atlas": "releases/20261230-support-cast-profile/assets/models3d-preview.webp",
-  "ui": "releases/20261230-support-cast-profile/app.js",
-  "style": "releases/20261230-support-cast-profile/style.css",
+  "version": "20261230-ear-flange",
+  "catalog": "releases/20261230-ear-flange/catalog.json",
+  "viewer": "releases/20261230-ear-flange/js/models-3d.js",
+  "atlas": "releases/20261230-ear-flange/assets/models3d-preview.webp",
+  "ui": "releases/20261230-ear-flange/app.js",
+  "style": "releases/20261230-ear-flange/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
