@@ -1,0 +1,13 @@
+{
+  "problem": "Large array spread call with 120960 arguments in drive arm initialization, reproduces RangeError with 512KB V8 stack",
+  "fix": "34 single-array spread pushes replaced by iterative append helper; geometry unchanged",
+  "checks": [
+    "Old module fails under node --stack_size=512",
+    "New module exports mount under node --stack_size=512",
+    "New module exports mount in JavaScriptCore",
+    "148 extra mesh and 13 selected core mesh SHA-256 digests match exactly"
+  ],
+  "limitations": [
+    "Actual iPhone Safari not available for automated testing"
+  ]
+}

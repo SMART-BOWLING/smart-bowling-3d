@@ -1,10 +1,10 @@
 {
-  "version": "20261229-rocker-keyed-shaft",
-  "catalog": "releases/20261229-rocker-keyed-shaft/catalog.json",
-  "viewer": "releases/20261229-rocker-keyed-shaft/js/models-3d.js",
-  "atlas": "releases/20261229-rocker-keyed-shaft/assets/models3d-preview.webp",
-  "ui": "releases/20261229-rocker-keyed-shaft/app.js",
-  "style": "releases/20261229-rocker-keyed-shaft/style.css",
+  "version": "20261229-ios-stack-fix",
+  "catalog": "releases/20261229-ios-stack-fix/catalog.json",
+  "viewer": "releases/20261229-ios-stack-fix/js/models-3d.js",
+  "atlas": "releases/20261229-ios-stack-fix/assets/models3d-preview.webp",
+  "ui": "releases/20261229-ios-stack-fix/app.js",
+  "style": "releases/20261229-ios-stack-fix/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
