@@ -1,0 +1,25 @@
+{
+  "parts": [
+    "070-006-659",
+    "070-006-019"
+  ],
+  "source": "Owner requested collinear matching spring slots and flush faces",
+  "changes": [
+    "seat nylon collar immediately beyond bronze-bushed tube",
+    "adjust previously estimated free shaft tail length; keep keyed rocker-side geometry and bushing axis",
+    "align slot floor and terminal face; move existing retaining groove and ring to shaft end, spring geometry left for next review"
+  ],
+  "verified": {
+    "nodeLowStack": 512,
+    "javascriptCoreMount": "function",
+    "collarAxialRange": [
+      169.67102,
+      187.97101
+    ],
+    "shaftEnd": 187.97101,
+    "tubeEnd": 169.61102,
+    "commonSlotFloor": 183.07101,
+    "catalogCount": 151
+  },
+  "limitations": "Visual geometry of undocumented dimensions remains approximate. Spring and remainder of full distributor await further fit checks."
+}

@@ -1,10 +1,10 @@
 {
-  "version": "20261229-flat-rear-casting-fit",
-  "catalog": "releases/20261229-flat-rear-casting-fit/catalog.json",
-  "viewer": "releases/20261229-flat-rear-casting-fit/js/models-3d.js",
-  "atlas": "releases/20261229-flat-rear-casting-fit/assets/models3d-preview.webp",
-  "ui": "releases/20261229-flat-rear-casting-fit/app.js",
-  "style": "releases/20261229-flat-rear-casting-fit/style.css",
+  "version": "20261229-collar-shaft-flush",
+  "catalog": "releases/20261229-collar-shaft-flush/catalog.json",
+  "viewer": "releases/20261229-collar-shaft-flush/js/models-3d.js",
+  "atlas": "releases/20261229-collar-shaft-flush/assets/models3d-preview.webp",
+  "ui": "releases/20261229-collar-shaft-flush/app.js",
+  "style": "releases/20261229-collar-shaft-flush/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
