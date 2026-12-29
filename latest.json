@@ -1,7 +1,7 @@
 {
-  "version": "20261229-working-front-pins",
+  "version": "20261229-working-front-roller",
   "catalog": "releases/20261229-working-rear-pins/catalog.json",
-  "viewer": "releases/20261229-working-front-pins/js/models-3d.js",
+  "viewer": "releases/20261229-working-front-roller/js/models-3d.js",
   "atlas": "releases/20261229-working-rear-pins/assets/models3d-preview.webp",
   "ui": "releases/20261229-working-rear-pins/app.js",
   "style": "releases/20261229-working-rear-pins/style.css",
