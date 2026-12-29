@@ -1,0 +1,17 @@
+{
+  "scope": "Separate 3D site only; all catalogue geometry preserved; new Live working-folder mode",
+  "features": [
+    "owner-authenticated camera and selection sync, auto rotation, zoom, spread and part offsets/rotation",
+    "per-key compressed float32 mesh overrides fetched only when revision changes, no executable payload",
+    "pause/resume and stop polling on exit"
+  ],
+  "database": "RLS owner-select, no anon access, no client writes, agent writes using authorized connector",
+  "tests": [
+    "Node syntax checks",
+    "Node VM mock DOM/WebGL/API integration: route, camera matrix change, concrete mesh buffer update, pause/resume, mesh reset, cleanup tested; control+mesh update approximately 1.07s",
+    "JavaScriptCore viewer module mount function export",
+    "Supabase owner sees 1 state row, other user sees 0, anonymous has no access, client writes denied",
+    "real owner iPhone GPU and network latency still to be tested"
+  ],
+  "catalogCount": 151
+}
