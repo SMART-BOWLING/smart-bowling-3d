@@ -1,10 +1,10 @@
 {
-  "version": "20261229-trip-stop-live",
-  "catalog": "releases/20261229-trip-stop-live/catalog.json",
-  "viewer": "releases/20261229-trip-stop-live/js/models-3d.js",
-  "atlas": "releases/20261229-trip-stop-live/assets/models3d-preview.webp",
-  "ui": "releases/20261229-trip-stop-live/app.js",
-  "style": "releases/20261229-trip-stop-live/style.css",
+  "version": "20261229-front-clamps-satin",
+  "catalog": "releases/20261229-front-clamps-satin/catalog.json",
+  "viewer": "releases/20261229-front-clamps-satin/js/models-3d.js",
+  "atlas": "releases/20261229-front-clamps-satin/assets/models3d-preview.webp",
+  "ui": "releases/20261229-front-clamps-satin/app.js",
+  "style": "releases/20261229-front-clamps-satin/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
