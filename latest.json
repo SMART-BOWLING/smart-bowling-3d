@@ -1,10 +1,10 @@
 {
-  "version": "20261230-mechanism-controls",
-  "catalog": "releases/20261230-mechanism-controls/catalog.json",
-  "viewer": "releases/20261230-mechanism-controls/js/models-3d.js",
-  "atlas": "releases/20261230-mechanism-controls/assets/models3d-preview.webp",
-  "ui": "releases/20261230-mechanism-controls/app.js",
-  "style": "releases/20261230-mechanism-controls/style.css",
+  "version": "20261230-cast-ear",
+  "catalog": "releases/20261230-cast-ear/catalog.json",
+  "viewer": "releases/20261230-cast-ear/js/models-3d.js",
+  "atlas": "releases/20261230-cast-ear/assets/models3d-preview.webp",
+  "ui": "releases/20261230-cast-ear/app.js",
+  "style": "releases/20261230-cast-ear/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
