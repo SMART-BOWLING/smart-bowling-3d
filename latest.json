@@ -1,10 +1,10 @@
 {
-  "version": "20261229-precision-clamps",
-  "catalog": "releases/20261229-precision-clamps/catalog.json",
-  "viewer": "releases/20261229-precision-clamps/js/models-3d.js",
-  "atlas": "releases/20261229-precision-clamps/assets/models3d-preview.webp",
-  "ui": "releases/20261229-precision-clamps/app.js",
-  "style": "releases/20261229-precision-clamps/style.css",
+  "version": "20261229-runner-fasteners",
+  "catalog": "releases/20261229-runner-fasteners/catalog.json",
+  "viewer": "releases/20261229-runner-fasteners/js/models-3d.js",
+  "atlas": "releases/20261229-runner-fasteners/assets/models3d-preview.webp",
+  "ui": "releases/20261229-runner-fasteners/app.js",
+  "style": "releases/20261229-runner-fasteners/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
