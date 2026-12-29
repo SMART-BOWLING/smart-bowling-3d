@@ -1,10 +1,10 @@
 {
-  "version": "20261229-working-front-roller",
-  "catalog": "releases/20261229-working-rear-pins/catalog.json",
-  "viewer": "releases/20261229-working-front-roller/js/models-3d.js",
-  "atlas": "releases/20261229-working-rear-pins/assets/models3d-preview.webp",
-  "ui": "releases/20261229-working-rear-pins/app.js",
-  "style": "releases/20261229-working-rear-pins/style.css",
+  "version": "20261229-working-front-complete",
+  "catalog": "releases/20261229-working-front-complete/catalog.json",
+  "viewer": "releases/20261229-working-front-complete/js/models-3d.js",
+  "atlas": "releases/20261229-working-front-complete/assets/models3d-preview.webp",
+  "ui": "releases/20261229-working-front-complete/app.js",
+  "style": "releases/20261229-working-front-complete/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
