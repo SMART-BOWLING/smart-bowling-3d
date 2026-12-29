@@ -1,10 +1,10 @@
 {
-  "version": "20261229-live-working-preview",
-  "catalog": "releases/20261229-live-working-preview/catalog.json",
-  "viewer": "releases/20261229-live-working-preview/js/models-3d.js",
-  "atlas": "releases/20261229-live-working-preview/assets/models3d-preview.webp",
-  "ui": "releases/20261229-live-working-preview/app.js",
-  "style": "releases/20261229-live-working-preview/style.css",
+  "version": "20261229-live-rear-scope",
+  "catalog": "releases/20261229-live-rear-scope/catalog.json",
+  "viewer": "releases/20261229-live-rear-scope/js/models-3d.js",
+  "atlas": "releases/20261229-live-rear-scope/assets/models3d-preview.webp",
+  "ui": "releases/20261229-live-rear-scope/app.js",
+  "style": "releases/20261229-live-rear-scope/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
