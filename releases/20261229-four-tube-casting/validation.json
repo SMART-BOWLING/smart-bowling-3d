@@ -1,0 +1,26 @@
+{
+  "part": "070-006-672",
+  "sources": [
+    "owner marked original photograph, red four cylinders, yellow bridge",
+    "OEM photograph WCS-070006672.jpg",
+    "400-088-121 p6-8"
+  ],
+  "changes": [
+    "four continuous hollow cylinders, direct shell overlap at both right-angle pairs without intermediate cheek blocks",
+    "single I-section crossmember between guide sockets",
+    "existing bumper eye and clamp pad retained, other selected six parts unchanged"
+  ],
+  "verified": {
+    "nodeLowStack": 512,
+    "javaScriptCoreMountExport": "function",
+    "finiteMeshes": true,
+    "selectedOtherSixGeometryUnchanged": true,
+    "changedMeshKeys": [
+      "rc-cast",
+      "rc-bumper"
+    ],
+    "sampledCastTubePulleyGuideInteriorHits": 0,
+    "catalogCount": 151
+  },
+  "limitations": "Visual fit; exact unlabelled tube diameters and casting dimensions remain approximate. No full motion or iPhone GPU claim."
+}

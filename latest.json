@@ -1,10 +1,10 @@
 {
-  "version": "20261229-rear-casting-fit",
-  "catalog": "releases/20261229-rear-casting-fit/catalog.json",
-  "viewer": "releases/20261229-rear-casting-fit/js/models-3d.js",
-  "atlas": "releases/20261229-rear-casting-fit/assets/models3d-preview.webp",
-  "ui": "releases/20261229-rear-casting-fit/app.js",
-  "style": "releases/20261229-rear-casting-fit/style.css",
+  "version": "20261229-four-tube-casting",
+  "catalog": "releases/20261229-four-tube-casting/catalog.json",
+  "viewer": "releases/20261229-four-tube-casting/js/models-3d.js",
+  "atlas": "releases/20261229-four-tube-casting/assets/models3d-preview.webp",
+  "ui": "releases/20261229-four-tube-casting/app.js",
+  "style": "releases/20261229-four-tube-casting/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
