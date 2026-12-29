@@ -1,0 +1,20 @@
+{
+  "status": "Owner-confirmed assembly topology; shapes and dimensions visually reconstructed, thread size estimated.",
+  "sources": [
+    "OEM 400-088-121 p6-8 and §2.9",
+    "OEM XLi EDGE Distributor video 4:44 orthographic reference",
+    "QubicaAMF eShop photos 070006659, 070006661, 070006029",
+    "Owner's highlighted AMF lower keyed shaft eye and VPS Distributor scheme 2 items 1, 16, 38, 54"
+  ],
+  "checks": [
+    "070-006-659 shaft end concentric with lower keyed hole of 070-006-661; two flats share exact profile with 0.075 model units clearance",
+    "Central window left open; shaft end and D plate adjacent to bushing face",
+    "070-006-029 lower eye seats on 070-006-835 shoulder; separate axial hex-socket headless screw enters tapped shaft; no invented radial set screw",
+    "Two actuator rollers straddle rod line at equal signed offsets ±8.75 model units; matching carriage/rod incline",
+    "JS evaluated successfully and visual assembled/exploded views checked. No claim of exact OEM dimensions or full-cycle verification."
+  ],
+  "limits": [
+    "Set screw diameter/pitch approximate, actual OEM thread specification not confirmed",
+    "Current relative cam phase remains provisional"
+  ]
+}
