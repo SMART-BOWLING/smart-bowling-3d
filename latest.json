@@ -1,10 +1,10 @@
 {
-  "version": "20261229-roller-fit",
-  "catalog": "releases/20261229-roller-fit/catalog.json",
-  "viewer": "releases/20261229-roller-fit/js/models-3d.js",
-  "atlas": "releases/20261229-roller-fit/assets/models3d-preview.webp",
-  "ui": "releases/20261229-roller-fit/app.js",
-  "style": "releases/20261229-roller-fit/style.css",
+  "version": "20261230-mechanism-controls",
+  "catalog": "releases/20261230-mechanism-controls/catalog.json",
+  "viewer": "releases/20261230-mechanism-controls/js/models-3d.js",
+  "atlas": "releases/20261230-mechanism-controls/assets/models3d-preview.webp",
+  "ui": "releases/20261230-mechanism-controls/app.js",
+  "style": "releases/20261230-mechanism-controls/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
