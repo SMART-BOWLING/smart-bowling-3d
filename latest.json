@@ -1,10 +1,10 @@
 {
-  "version": "20261230-drive-belt-fit",
-  "catalog": "releases/20261230-drive-belt-fit/catalog.json",
-  "viewer": "releases/20261230-drive-belt-fit/js/models-3d.js",
-  "atlas": "releases/20261230-drive-belt-fit/assets/models3d-preview.webp",
-  "ui": "releases/20261230-drive-belt-fit/app.js",
-  "style": "releases/20261230-drive-belt-fit/style.css",
+  "version": "20261230-distributor-folder-motion",
+  "catalog": "releases/20261230-distributor-folder-motion/catalog.json",
+  "viewer": "releases/20261230-distributor-folder-motion/js/models-3d.js",
+  "atlas": "releases/20261230-distributor-folder-motion/assets/models3d-preview.webp",
+  "ui": "releases/20261230-distributor-folder-motion/app.js",
+  "style": "releases/20261230-distributor-folder-motion/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
