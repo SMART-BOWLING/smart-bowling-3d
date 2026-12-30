@@ -1,10 +1,10 @@
 {
-  "version": "20261230-carriage-drop",
-  "catalog": "releases/20261230-carriage-drop/catalog.json",
-  "viewer": "releases/20261230-carriage-drop/js/models-3d.js",
-  "atlas": "releases/20261230-carriage-drop/assets/models3d-preview.webp",
-  "ui": "releases/20261230-carriage-drop/app.js",
-  "style": "releases/20261230-carriage-drop/style.css",
+  "version": "20261230-carriage-rod-clearance",
+  "catalog": "releases/20261230-carriage-rod-clearance/catalog.json",
+  "viewer": "releases/20261230-carriage-rod-clearance/js/models-3d.js",
+  "atlas": "releases/20261230-carriage-rod-clearance/assets/models3d-preview.webp",
+  "ui": "releases/20261230-carriage-rod-clearance/app.js",
+  "style": "releases/20261230-carriage-rod-clearance/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
