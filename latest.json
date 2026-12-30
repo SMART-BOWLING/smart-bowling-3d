@@ -1,10 +1,10 @@
 {
-  "version": "20261230-roller-edge-sharp",
-  "catalog": "releases/20261230-roller-edge-sharp/catalog.json",
-  "viewer": "releases/20261230-roller-edge-sharp/js/models-3d.js",
-  "atlas": "releases/20261230-roller-edge-sharp/assets/models3d-preview.webp",
-  "ui": "releases/20261230-roller-edge-sharp/app.js",
-  "style": "releases/20261230-roller-edge-sharp/style.css",
+  "version": "20261230-roller-fracture",
+  "catalog": "releases/20261230-roller-fracture/catalog.json",
+  "viewer": "releases/20261230-roller-fracture/js/models-3d.js",
+  "atlas": "releases/20261230-roller-fracture/assets/models3d-preview.webp",
+  "ui": "releases/20261230-roller-fracture/app.js",
+  "style": "releases/20261230-roller-fracture/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
