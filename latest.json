@@ -1,10 +1,10 @@
 {
-  "version": "20261230-roller-fracture",
-  "catalog": "releases/20261230-roller-fracture/catalog.json",
-  "viewer": "releases/20261230-roller-fracture/js/models-3d.js",
-  "atlas": "releases/20261230-roller-fracture/assets/models3d-preview.webp",
-  "ui": "releases/20261230-roller-fracture/app.js",
-  "style": "releases/20261230-roller-fracture/style.css",
+  "version": "20261230-roller-chaotic-fracture",
+  "catalog": "releases/20261230-roller-chaotic-fracture/catalog.json",
+  "viewer": "releases/20261230-roller-chaotic-fracture/js/models-3d.js",
+  "atlas": "releases/20261230-roller-chaotic-fracture/assets/models3d-preview.webp",
+  "ui": "releases/20261230-roller-chaotic-fracture/app.js",
+  "style": "releases/20261230-roller-chaotic-fracture/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
