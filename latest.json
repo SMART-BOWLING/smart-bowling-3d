@@ -1,10 +1,10 @@
 {
-  "version": "20261230-original-clutch-sequence",
-  "catalog": "releases/20261230-original-clutch-sequence/catalog.json",
-  "viewer": "releases/20261230-original-clutch-sequence/js/models-3d.js",
-  "atlas": "releases/20261230-original-clutch-sequence/assets/models3d-preview.webp",
-  "ui": "releases/20261230-original-clutch-sequence/app.js",
-  "style": "releases/20261230-original-clutch-sequence/style.css",
+  "version": "20261230-worn-parts",
+  "catalog": "releases/20261230-worn-parts/catalog.json",
+  "viewer": "releases/20261230-worn-parts/js/models-3d.js",
+  "atlas": "releases/20261230-worn-parts/assets/models3d-preview.webp",
+  "ui": "releases/20261230-worn-parts/app.js",
+  "style": "releases/20261230-worn-parts/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",

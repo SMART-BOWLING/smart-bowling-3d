@@ -1,0 +1,271 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Изношенные запчасти • SMART BOWLING</title><style>
+*{box-sizing:border-box}html,body{margin:0;background:#f6f7f8;color:#303840;font:16px Arial,sans-serif}header{position:sticky;top:0;z-index:1;padding:12px;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #dfe3e6;font-size:15px}a{color:#303840;text-decoration:none}section{max-width:950px;margin:auto;padding:12px}.card,.viewer{background:white;border:1px solid #dce0e3;border-radius:14px;padding:12px}.card{display:flex;align-items:center;gap:12px;cursor:pointer}button{border:0;background:#e9edf0;color:#5a6875;border-radius:10px;font:inherit;font-weight:600;min-height:44px;padding:10px;touch-action:manipulation}button[aria-pressed=true]{background:#dbe9e3;color:#326b59}button:focus-visible{outline:2px solid #508775}.card .num{font-size:18px;font-weight:700}.muted{font-size:13px;color:#65717c;line-height:1.45}#cardPreview{width:66px;height:66px;border-radius:8px;background:#edf0f2;display:grid;place-items:center;color:#65717c}.viewer{margin-top:12px}.controls{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.stage{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}.rail{display:flex;flex-direction:column;gap:6px}.rail button{padding:0;height:44px;min-height:44px;font-size:21px}.rail svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}canvas{display:block;width:100%;height:clamp(330px,65dvh,680px);background:#edf0f2;border-radius:10px;touch-action:none;cursor:grab}footer{padding:10px 0 3px}h2{font-size:18px;margin:4px 0}#error{color:#a33}button:disabled{opacity:.5} @media(max-width:480px){header{padding:10px 12px}section{padding:8px}.viewer{padding:9px}.stage{grid-template-columns:minmax(0,1fr) 44px;gap:6px}.controls button{font-size:13px;min-height:38px;padding:7px 9px}}
+</style></head><body><header><a href="../">3D-модели</a><span>›</span><strong>Изношенные запчасти</strong></header><section><div class="card" role="button" tabindex="0" id="part"><div id="cardPreview"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></div><div><div class="num">070-006-686</div><div class="muted">Pinion Gear Assembly · износ втулки 070-006-679</div></div></div><div class="viewer"><h2>Шестерня муфты с изношенной втулкой</h2><div class="controls"><button id="worn" aria-pressed="true">Изношенная</button><button id="clean" aria-pressed="false">Новая</button><button id="cut" aria-pressed="false">Разрез</button></div><div class="stage"><canvas id="model" aria-label="3D-модель шестерни; вращение пальцем, масштаб двумя пальцами"></canvas><div class="rail" id="rail"></div></div><footer class="muted">Наплывы внутрь и наружу на обоих торцах. Колеи и следы трения на внутренней поверхности. Износ условный, размеры не замерены.</footer><div id="error" role="alert"></div></div></section><script>
+const sourcePinion=(()=>{
+/* Approximate visual reconstruction. All dimensions in mm. */
+const PI=Math.PI,TAU=2*PI,Z=16,H=44.45,HOLE_Y=30.6,HOLE_R=1.55;
+const STEEL=[.57,.59,.61],BRONZE=[.54,.34,.17],STEEL_HOLE=[.31,.33,.35],BRONZE_HOLE=[.39,.23,.10];
+const steel=[],bronze=[];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{let m=Math.hypot(...v);return m?v.map(x=>x/m):[0,1,0]};
+const pos=(r,a,y)=>[r*Math.cos(a),y,r*Math.sin(a)],rad=(a,s=1)=>[s*Math.cos(a),0,s*Math.sin(a)];
+function tri(buf,a,b,c,colour,nA=null,nB=nA,nC=nA){
+ let n=unit(cross(sub(b,a),sub(c,a)));
+ for(const [p,q] of [[a,nA||n],[b,nB||n],[c,nC||n]])buf.push(...p,...q,...colour);
+}
+function quad(buf,a,b,c,d,col,na=null,nb=na,nc=na,nd=na){tri(buf,a,b,c,col,na,nb,nc);tri(buf,a,c,d,col,na,nc,nd)}
+function cylinder(buf,r0,r1,y0,y1,col,inner=false,a0=0,a1=TAU){
+ const N=Math.max(1,Math.ceil((a1-a0)/TAU*96)),sign=inner?-1:1;
+ const slope=(r0-r1)/(y1-y0||1);
+ for(let i=0;i<N;i++){let a=a0+(a1-a0)*i/N,b=a0+(a1-a0)*(i+1)/N;let n=unit([Math.cos(a)*sign,slope*sign,Math.sin(a)*sign]),nn=unit([Math.cos(b)*sign,slope*sign,Math.sin(b)*sign]);quad(buf,pos(r0,a,y0),pos(r0,b,y0),pos(r1,b,y1),pos(r1,a,y1),col,n,nn,nn,n)}
+}
+function annulus(buf,ro,ri,y,col,top=true,a0=0,a1=TAU){
+ const N=Math.max(1,Math.ceil((a1-a0)/TAU*96)),n=[0,top?1:-1,0];
+ for(let j=0;j<N;j++){let a=a0+(a1-a0)*j/N,b=a0+(a1-a0)*(j+1)/N;quad(buf,pos(ri,a,y),pos(ro,a,y),pos(ro,b,y),pos(ri,b,y),col,n)}
+}
+/* Continuous round bore, with two real cross-drilled holes. */
+function cylWithHoles(buf,r,y0,y1,col,inner=false){
+ const delta=Math.asin(HOLE_R/r),ly=HOLE_Y-HOLE_R,hy=HOLE_Y+HOLE_R;
+ cylinder(buf,r,r,y0,ly,col,inner);cylinder(buf,r,r,hy,y1,col,inner);
+ cylinder(buf,r,r,ly,hy,col,inner,delta,PI-delta);cylinder(buf,r,r,ly,hy,col,inner,PI+delta,TAU-delta);
+ for(const h of [0,PI]){
+  const N=64;
+  function points(t){
+   const u=Math.cos(t),v=Math.sin(t),s=1/Math.max(Math.abs(u),Math.abs(v));
+   const a=h+Math.asin(HOLE_R*u/r),b=h+Math.asin(HOLE_R*u*s/r);
+   return {i:pos(r,a,HOLE_Y+HOLE_R*v),o:pos(r,b,HOLE_Y+HOLE_R*v*s),ni:rad(a,inner?-1:1),no:rad(b,inner?-1:1)}
+  }
+  for(let j=0;j<N;j++){let a=points(j*TAU/N),b=points((j+1)*TAU/N);quad(buf,a.i,a.o,b.o,b.i,col,a.ni,a.no,b.no,b.ni)}
+ }
+}
+function holeWalls(buf,rOuter,rInner,col){
+ for(const h of [0,PI]){
+  function point(r,t){return pos(r,h+Math.asin(HOLE_R*Math.cos(t)/r),HOLE_Y+HOLE_R*Math.sin(t))}
+  function norm(t){return unit([-Math.sin(h)*-Math.cos(t),-Math.sin(t),-Math.cos(h)*Math.cos(t)])}
+  for(let j=0;j<64;j++){let a=j*TAU/64,b=(j+1)*TAU/64;quad(buf,point(rOuter,a),point(rInner,a),point(rInner,b),point(rOuter,b),col,norm(a),norm(a),norm(b),norm(b))}
+ }
+}
+const R=13.8,BR=11.14,BORE=9.55;
+const toothProfile=[[-.5,15.4],[-.34,15.4],[-.285,15.65],[-.245,16.3],[-.2,17.55],[-.16,19.05],[.16,19.05],[.2,17.55],[.245,16.3],[.285,15.65],[.34,15.4]];
+const edge=[];
+for(let k=0;k<Z;k++)for(const [f,r] of toothProfile)edge.push({a:(k+f)*TAU/Z,r,k});
+// The timing tooth has a square machined step at the end facing the keyed nose.
+// The other fifteen teeth retain the normal tooth profile.
+function gearRing(y,inset,cut=0){return edge.map(e=>pos(e.r-inset-(e.k===0?cut*Math.max(0,(e.r-17.55)/(19.05-17.55)):0),e.a,y))}
+const gearLayers=[gearRing(1.35,.35),gearRing(1.95,0),gearRing(13.9,0),gearRing(13.9,0,1.2),gearRing(15.35,0,1.2),gearRing(15.95,.35,1.2)];
+for(let j=0;j<gearLayers.length-1;j++)for(let i=0;i<edge.length;i++){
+ const n=(i+1)%edge.length,a=gearLayers[j][i],b=gearLayers[j][n],c=gearLayers[j+1][n],d=gearLayers[j+1][i];
+ if(j===2){
+  // Identical axial height on both rings makes the timing cut a flat
+  // shoulder. Emit only the changed strip, perpendicular to the tooth axis.
+  if(Math.hypot(...sub(a,d))+Math.hypot(...sub(b,c))>1e-9){
+   if(Math.hypot(...sub(a,d))>1e-9)tri(steel,a,c,d,STEEL,[0,1,0]);
+   if(Math.hypot(...sub(b,c))>1e-9)tri(steel,a,b,c,STEEL,[0,1,0]);
+  }
+ }else{
+  let nn=unit(cross(sub(b,a),sub(d,a)));if(dot(nn,[a[0],0,a[2]])<0)nn=nn.map(x=>-x);quad(steel,a,b,c,d,STEEL,nn);
+ }
+}
+for(let i=0;i<edge.length;i++){
+ const n=(i+1)%edge.length,a=edge[i].a,b=n?edge[n].a:edge[0].a+TAU;
+ quad(steel,pos(BR,a,1.35),gearLayers[0][i],gearLayers[0][n],pos(BR,b,1.35),STEEL,[0,-1,0]);
+ quad(steel,pos(R,a,15.95),gearLayers.at(-1)[i],gearLayers.at(-1)[n],pos(R,b,15.95),STEEL,[0,1,0]);
+}
+cylWithHoles(steel,R,15.95,42.40,STEEL,false);holeWalls(steel,R,BR,STEEL_HOLE);
+// The final keyed nose is formed separately in the assembly coordinate
+// system, matching the central punched opening instead of a generic notch.
+const notchBase=42.4;
+annulus(steel,R,BR,notchBase,STEEL,true);
+// Inner wall of steel housing (visible when the bushing is exploded).
+cylWithHoles(steel,BR,1.35,notchBase,STEEL,true);
+const flange=13.65,linerOuter=BR-.055;
+annulus(bronze,flange-.2,BORE,0,BRONZE,false);
+cylinder(bronze,flange-.2,flange,0,.25,BRONZE);
+cylinder(bronze,flange,flange,.25,1.1,BRONZE);
+cylinder(bronze,flange,flange-.22,1.1,1.35,BRONZE);
+annulus(bronze,flange-.22,linerOuter,1.35,BRONZE,true);
+cylWithHoles(bronze,linerOuter,1.35,42.16-.25,BRONZE);
+cylinder(bronze,linerOuter,linerOuter-.25,42.16-.25,42.16,BRONZE);
+annulus(bronze,linerOuter-.25,BORE+.14,42.16,BRONZE,true);
+cylinder(bronze,BORE,BORE+.14,42.16-.25,42.16,BRONZE,true);
+cylWithHoles(bronze,BORE,0,42.16-.25,BRONZE,true);
+holeWalls(bronze,linerOuter,BORE,BRONZE_HOLE);
+return {steel,bronze};
+})();
+
+const wornPinion=(()=>{
+/* Approximate visual reconstruction. All dimensions in mm. */
+const PI=Math.PI,TAU=2*PI,Z=16,H=44.45,HOLE_Y=30.6,HOLE_R=1.55;
+const STEEL=[.57,.59,.61],BRONZE=[.54,.34,.17],STEEL_HOLE=[.31,.33,.35],BRONZE_HOLE=[.39,.23,.10];
+const steel=[],bronze=[];
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{let m=Math.hypot(...v);return m?v.map(x=>x/m):[0,1,0]};
+const pos=(r,a,y)=>[r*Math.cos(a),y,r*Math.sin(a)],rad=(a,s=1)=>[s*Math.cos(a),0,s*Math.sin(a)];
+function tri(buf,a,b,c,colour,nA=null,nB=nA,nC=nA){
+ let n=unit(cross(sub(b,a),sub(c,a)));
+ for(const [p,q] of [[a,nA||n],[b,nB||n],[c,nC||n]])buf.push(...p,...q,...colour);
+}
+function quad(buf,a,b,c,d,col,na=null,nb=na,nc=na,nd=na){tri(buf,a,b,c,col,na,nb,nc);tri(buf,a,c,d,col,na,nc,nd)}
+function cylinder(buf,r0,r1,y0,y1,col,inner=false,a0=0,a1=TAU){
+ const N=Math.max(1,Math.ceil((a1-a0)/TAU*96)),sign=inner?-1:1;
+ const slope=(r0-r1)/(y1-y0||1);
+ for(let i=0;i<N;i++){let a=a0+(a1-a0)*i/N,b=a0+(a1-a0)*(i+1)/N;let n=unit([Math.cos(a)*sign,slope*sign,Math.sin(a)*sign]),nn=unit([Math.cos(b)*sign,slope*sign,Math.sin(b)*sign]);quad(buf,pos(r0,a,y0),pos(r0,b,y0),pos(r1,b,y1),pos(r1,a,y1),col,n,nn,nn,n)}
+}
+function annulus(buf,ro,ri,y,col,top=true,a0=0,a1=TAU){
+ const N=Math.max(1,Math.ceil((a1-a0)/TAU*96)),n=[0,top?1:-1,0];
+ for(let j=0;j<N;j++){let a=a0+(a1-a0)*j/N,b=a0+(a1-a0)*(j+1)/N;quad(buf,pos(ri,a,y),pos(ro,a,y),pos(ro,b,y),pos(ri,b,y),col,n)}
+}
+/* Continuous round bore, with two real cross-drilled holes. */
+function cylWithHoles(buf,r,y0,y1,col,inner=false){
+ const delta=Math.asin(HOLE_R/r),ly=HOLE_Y-HOLE_R,hy=HOLE_Y+HOLE_R;
+ cylinder(buf,r,r,y0,ly,col,inner);cylinder(buf,r,r,hy,y1,col,inner);
+ cylinder(buf,r,r,ly,hy,col,inner,delta,PI-delta);cylinder(buf,r,r,ly,hy,col,inner,PI+delta,TAU-delta);
+ for(const h of [0,PI]){
+  const N=64;
+  function points(t){
+   const u=Math.cos(t),v=Math.sin(t),s=1/Math.max(Math.abs(u),Math.abs(v));
+   const a=h+Math.asin(HOLE_R*u/r),b=h+Math.asin(HOLE_R*u*s/r);
+   return {i:pos(r,a,HOLE_Y+HOLE_R*v),o:pos(r,b,HOLE_Y+HOLE_R*v*s),ni:rad(a,inner?-1:1),no:rad(b,inner?-1:1)}
+  }
+  for(let j=0;j<N;j++){let a=points(j*TAU/N),b=points((j+1)*TAU/N);quad(buf,a.i,a.o,b.o,b.i,col,a.ni,a.no,b.no,b.ni)}
+ }
+}
+function holeWalls(buf,rOuter,rInner,col){
+ for(const h of [0,PI]){
+  function point(r,t){return pos(r,h+Math.asin(HOLE_R*Math.cos(t)/r),HOLE_Y+HOLE_R*Math.sin(t))}
+  function norm(t){return unit([-Math.sin(h)*-Math.cos(t),-Math.sin(t),-Math.cos(h)*Math.cos(t)])}
+  for(let j=0;j<64;j++){let a=j*TAU/64,b=(j+1)*TAU/64;quad(buf,point(rOuter,a),point(rInner,a),point(rInner,b),point(rOuter,b),col,norm(a),norm(a),norm(b),norm(b))}
+ }
+}
+const R=13.8,BR=11.14,BORE=9.55;
+const toothProfile=[[-.5,15.4],[-.34,15.4],[-.285,15.65],[-.245,16.3],[-.2,17.55],[-.16,19.05],[.16,19.05],[.2,17.55],[.245,16.3],[.285,15.65],[.34,15.4]];
+const edge=[];
+for(let k=0;k<Z;k++)for(const [f,r] of toothProfile)edge.push({a:(k+f)*TAU/Z,r,k});
+// The timing tooth has a square machined step at the end facing the keyed nose.
+// The other fifteen teeth retain the normal tooth profile.
+function gearRing(y,inset,cut=0){return edge.map(e=>pos(e.r-inset-(e.k===0?cut*Math.max(0,(e.r-17.55)/(19.05-17.55)):0),e.a,y))}
+const gearLayers=[gearRing(1.35,.35),gearRing(1.95,0),gearRing(13.9,0),gearRing(13.9,0,1.2),gearRing(15.35,0,1.2),gearRing(15.95,.35,1.2)];
+for(let j=0;j<gearLayers.length-1;j++)for(let i=0;i<edge.length;i++){
+ const n=(i+1)%edge.length,a=gearLayers[j][i],b=gearLayers[j][n],c=gearLayers[j+1][n],d=gearLayers[j+1][i];
+ if(j===2){
+  // Identical axial height on both rings makes the timing cut a flat
+  // shoulder. Emit only the changed strip, perpendicular to the tooth axis.
+  if(Math.hypot(...sub(a,d))+Math.hypot(...sub(b,c))>1e-9){
+   if(Math.hypot(...sub(a,d))>1e-9)tri(steel,a,c,d,STEEL,[0,1,0]);
+   if(Math.hypot(...sub(b,c))>1e-9)tri(steel,a,b,c,STEEL,[0,1,0]);
+  }
+ }else{
+  let nn=unit(cross(sub(b,a),sub(d,a)));if(dot(nn,[a[0],0,a[2]])<0)nn=nn.map(x=>-x);quad(steel,a,b,c,d,STEEL,nn);
+ }
+}
+for(let i=0;i<edge.length;i++){
+ const n=(i+1)%edge.length,a=edge[i].a,b=n?edge[n].a:edge[0].a+TAU;
+ quad(steel,pos(BR,a,1.35),gearLayers[0][i],gearLayers[0][n],pos(BR,b,1.35),STEEL,[0,-1,0]);
+ quad(steel,pos(R,a,15.95),gearLayers.at(-1)[i],gearLayers.at(-1)[n],pos(R,b,15.95),STEEL,[0,1,0]);
+}
+cylWithHoles(steel,R,15.95,42.40,STEEL,false);holeWalls(steel,R,BR,STEEL_HOLE);
+// The final keyed nose is formed separately in the assembly coordinate
+// system, matching the central punched opening instead of a generic notch.
+const notchBase=42.4;
+annulus(steel,R,BR,notchBase,STEEL,true);
+// Inner wall of steel housing (visible when the bushing is exploded).
+cylWithHoles(steel,BR,1.35,notchBase,STEEL,true);
+const flange=13.65,linerOuter=BR-.055;
+
+/* Illustrative plastic flow at the washer-contact face. All undamaged geometry stays intact. */
+const N=384;
+const wave=(a,k)=>.5+.5*Math.sin(k*a+.8*Math.sin(3*a));
+const bump=(a,centre,w)=>Math.exp(-Math.pow(Math.atan2(Math.sin(a-centre),Math.cos(a-centre))/w,2));
+const out=a=>.19+.18*wave(a,17)+.13*wave(a,43)+.34*bump(a,1.22,.18)+.25*bump(a,4.8,.24);
+const inn=a=>.14+.11*wave(a,23)+.095*wave(a,61)+.24*bump(a,2.18,.20)+.21*bump(a,5.4,.13);
+const lift=a=>.025+.035*wave(a,39)+.07*bump(a,1.22,.18);
+const face=(r,y,a)=>pos(typeof r==='function'?r(a):r,a,typeof y==='function'?y(a):y);
+const profile=[
+ [flange-.22,1.35],[flange,1.10],[a=>flange+out(a)*.12,.36],
+ [a=>flange+out(a)*.76,a=>.04-lift(a)],[a=>flange+out(a),a=>-.19-lift(a)],
+ [a=>flange+out(a)*.49,a=>-.31-lift(a)],[a=>flange-.30,a=>.035-.025*wave(a,23)],
+ [12.85,.035],[12.62,.045],[12.42,.035],[12.15,.055],[11.96,.035],[11.60,.048],
+ [11.35,.030],[11.09,.046],[10.80,.032],[10.45,.052],[10.23,.035],[9.90,.04],
+ [a=>BORE+.09,a=>-.07-lift(a)],[a=>BORE-inn(a)*.58,a=>-.26-lift(a)],
+ [a=>BORE-inn(a),a=>-.12-lift(a)],[a=>BORE-inn(a)*.80,.14],
+ [a=>BORE-inn(a)*.29,.48],[BORE,1.1]
+];
+for(let j=0;j<profile.length-1;j++) for(let i=0;i<N;i++){
+ const a=i*TAU/N,b=(i+1)*TAU/N,[r,y]=profile[j],[s,z]=profile[j+1];
+ let col=j>=6&&j<=18?(j%2?[.72,.50,.25]:[.64,.42,.205]):[.58,.36,.17];
+ const p=face(r,y,a),q=face(r,y,b),u=face(s,z,b),v=face(s,z,a);
+ let n=unit(cross(sub(q,p),sub(v,p)));quad(bronze,p,q,u,v,col,n);
+}
+
+annulus(bronze,flange-.22,linerOuter,1.35,BRONZE,true);
+cylWithHoles(bronze,linerOuter,1.35,42.16-.25,BRONZE);
+cylinder(bronze,linerOuter,linerOuter,41.91,42.38,BRONZE);
+// Cold-flowed lip at rear: folds over the steel bore edge only past its end.
+const rearOut=a=>.10+.13*wave(a,19)+.09*wave(a,47)+.18*bump(a,3.3,.17);
+const rearIn=a=>.12+.10*wave(a,29)+.10*wave(a,59)+.19*bump(a,.65,.18);
+const rearLift=a=>.035+.055*wave(a,31)+.08*bump(a,3.3,.17);
+const rearProfile=[
+ [linerOuter,42.38],[a=>linerOuter+.06,42.43],
+ [a=>linerOuter+rearOut(a),a=>42.53+rearLift(a)],
+ [a=>linerOuter+rearOut(a)*.63,a=>42.66+rearLift(a)],
+ [a=>linerOuter-.22,a=>42.35+rearLift(a)*.2],[10.50,42.30],[10.31,42.32],[10.13,42.29],[9.92,42.31],
+ [a=>BORE+.08,a=>42.43+rearLift(a)],
+ [a=>BORE-rearIn(a)*.68,a=>42.58+rearLift(a)],
+ [a=>BORE-rearIn(a),a=>42.39+rearLift(a)],
+ [a=>BORE-rearIn(a)*.62,41.99],[BORE,41.12]
+];
+for(let j=0;j<rearProfile.length-1;j++)for(let i=0;i<N;i++){
+ const a=i*TAU/N,b=(i+1)*TAU/N,[r,y]=rearProfile[j],[s,z]=rearProfile[j+1];
+ let col=j>=4&&j<=8?(j%2?[.68,.46,.22]:[.61,.39,.19]):[.58,.36,.17];
+ const p=face(r,y,a),q=face(r,y,b),u=face(s,z,b),v=face(s,z,a);
+ let n=unit(cross(sub(v,p),sub(q,p)));quad(bronze,p,v,u,q,col,n);
+}
+// Shallow scoring in the internal running surface. Keep cross-drilled holes
+// and the seating at the two ends unchanged; the worn material is removed.
+const tracks=[[.40,.035,.15],[.49,.022,.085],[1.12,.045,.13],[2.55,.040,.12],[3.10,.026,.10],[4.0,.036,.18],[5.35,.05,.105],[5.45,.025,.13]];
+const envelope=(y,lo,hi)=>Math.max(0,Math.min(1,(y-lo)/2,(hi-y)/2));
+const boreR=(a,y,lo,hi)=>BORE+envelope(y,lo,hi)*(tracks.reduce((sum,[c,w,d])=>sum+d*bump(a,c+.013*Math.sin(y*.54+c),w),0)+.025*(.5+.5*Math.sin(y*7+.45*Math.sin(a*3))));
+function wornBore(lo,hi){
+ const seg=48,S=256;
+ for(let j=0;j<seg;j++){
+  const y=lo+(hi-lo)*j/seg,z=lo+(hi-lo)*(j+1)/seg;
+  for(let i=0;i<S;i++){
+   const a=i*TAU/S,b=(i+1)*TAU/S,ra=boreR(a,y,lo,hi),rb=boreR(b,y,lo,hi),rc=boreR(b,z,lo,hi),rd=boreR(a,z,lo,hi);
+   const p=pos(ra,a,y),q=pos(rb,b,y),u=pos(rc,b,z),v=pos(rd,a,z);
+   const n=unit(cross(sub(q,p),sub(v,p)));
+   const depth=(ra+rb+rc+rd)/4-BORE;
+   const col=depth>.07?[.39,.22,.085]:depth>.038?[.48,.29,.13]:[.55,.34,.15];
+   quad(bronze,p,q,u,v,col,n);
+  }
+ }
+}
+wornBore(1.1,HOLE_Y-HOLE_R);
+cylWithHoles(bronze,BORE,HOLE_Y-HOLE_R,HOLE_Y+HOLE_R,BRONZE,true);
+wornBore(HOLE_Y+HOLE_R,41.12);
+holeWalls(bronze,linerOuter,BORE,BRONZE_HOLE);
+return {steel,bronze};
+})();
+
+(()=>{
+'use strict';
+const cv=document.getElementById('model'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.getElementById('error').textContent='WebGL недоступен';return}
+function sh(t,s){const v=gl.createShader(t);gl.shaderSource(v,s);gl.compileShader(v);if(!gl.getShaderParameter(v,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(v));return v}
+const prog=gl.createProgram(),vs=sh(gl.VERTEX_SHADER,`attribute vec3 p,n,c;uniform mat3 basis;uniform vec3 focus,offset;uniform vec2 scale;varying vec3 N,C,P;void main(){vec3 v=basis*(p-focus);gl_Position=vec4(v.x*scale.x+offset.x,v.y*scale.y+offset.y,-v.z/100.,1.);N=normalize(basis*n);C=c;P=p;}`),fs=sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec3 N,C,P;uniform bool cut;void main(){if(cut&&P.x>0.)discard;vec3 n=normalize(N);vec3 l=normalize(vec3(-.4,.65,1.));float d=max(0.,dot(n,l));float s=pow(max(0.,dot(n,normalize(l+vec3(0.,0.,1.)))),28.);float r=pow(1.-abs(n.z),2.);vec3 col=C*(.59+.55*d)+vec3(.32)*s+vec3(.09)*r;gl_FragColor=vec4(min(col,vec3(1.)),1.);}`);gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+const U=k=>gl.getUniformLocation(prog,k);const ap=gl.getAttribLocation(prog,'p'),an=gl.getAttribLocation(prog,'n'),ac=gl.getAttribLocation(prog,'c');
+function mesh(buf){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(buf),gl.STATIC_DRAW);return {b,count:buf.length/9}}
+const steel=mesh(sourcePinion.steel),bronze={clean:mesh(sourcePinion.bronze),worn:mesh(wornPinion.bronze)};sourcePinion.steel.length=0;sourcePinion.bronze.length=0;wornPinion.steel.length=0;wornPinion.bronze.length=0;
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=v=>{const m=Math.hypot(...v)||1;return v.map(a=>a/m)};
+let yaw=-.78,pitch=.40,zoom=1,pan=[0,0],roll=0,mode='worn',cut=false,panMode=false;
+function orbit(){let d=[Math.cos(yaw)*Math.cos(pitch),Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch)],r=unit(cross([0,0,1],d)),u=unit(cross(d,r)),R=r.map((v,i)=>v*Math.cos(roll)+u[i]*Math.sin(roll)),U=u.map((v,i)=>v*Math.cos(roll)-r[i]*Math.sin(roll));return new Float32Array([R[0],U[0],d[0],R[1],U[1],d[1],R[2],U[2],d[2]])}
+function render(){const b=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1),w=Math.max(1,Math.round(b.width*dpr)),h=Math.max(1,Math.round(b.height*dpr));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(.93,.94,.95,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);const s=2/64*zoom*Math.min(1,w/h);gl.uniformMatrix3fv(U('basis'),false,orbit());gl.uniform3f(U('focus'),0,21,0);gl.uniform3f(U('offset'),pan[0],pan[1],0);gl.uniform2f(U('scale'),s*h/w,s);gl.uniform1i(U('cut'),cut?1:0);for(const m of [steel,bronze[mode]]){gl.bindBuffer(gl.ARRAY_BUFFER,m.b);for(const [a,o] of [[ap,0],[an,12],[ac,24]]){gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,o)}gl.drawArrays(gl.TRIANGLES,0,m.count)}}
+function setMode(m){mode=m;for(const id of ['worn','clean'])document.getElementById(id).setAttribute('aria-pressed',String(id===m));render()}
+function preset(y,p){yaw=y;pitch=p;roll=0;pan=[0,0];render()}
+function reset(){zoom=1;panMode=false;document.getElementById('pan')?.setAttribute('aria-pressed','false');preset(-.78,.40)}
+const rail=document.getElementById('rail');function btn(id,label,icon,fn){const b=document.createElement('button');b.id=id;b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24">'+icon+'</svg>';b.onclick=fn;rail.append(b);return b}
+const box='<path d="m12 3 8 5v8l-8 5-8-5V8zM4 8l8 5 8-5m-8 5v8"/>';
+btn('iso','Общий вид',box,()=>preset(-.78,.40));btn('pan','Перемещение','<path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4m10-8 4 4-4 4"/>',()=>{panMode=!panMode;document.getElementById('pan').setAttribute('aria-pressed',String(panMode))});
+btn('rotate','Поворот на 90°','<path d="M5 8a8 8 0 1 1-1 9M5 3v5h5"/>',()=>{roll+=Math.PI/2;render()});btn('plus','Приблизить','<path d="M12 5v14M5 12h14"/>',()=>{zoom=Math.min(8,zoom*1.25);render()});btn('minus','Отдалить','<path d="M5 12h14"/>',()=>{zoom=Math.max(.45,zoom/1.25);render()});btn('reset','Сбросить','<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/><circle cx="12" cy="12" r="3"/>',reset);
+btn('front','Первый торец',box,()=>preset(-Math.PI/2,.12));btn('rear','Обратный торец',box,()=>preset(Math.PI/2,.12));btn('side','Вид сбоку',box,()=>preset(0,.12));
+document.getElementById('worn').onclick=()=>setMode('worn');document.getElementById('clean').onclick=()=>setMode('clean');document.getElementById('cut').onclick=()=>{cut=!cut;document.getElementById('cut').setAttribute('aria-pressed',String(cut));if(cut){preset(.08,.15);zoom=1.3}render()};document.getElementById('part').onclick=()=>{document.querySelector('.viewer').scrollIntoView({behavior:'smooth'});reset()};
+const pointers=new Map();let last=null;function gesture(){const p=[...pointers.values()];return p.length===1?{x:p[0][0],y:p[0][1],d:0}:p.length>=2?{x:(p[0][0]+p[1][0])/2,y:(p[0][1]+p[1][1])/2,d:Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1])}:null}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);last=gesture()});cv.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);const g=gesture();if(last&&g){const dx=g.x-last.x,dy=g.y-last.y;if(g.d&&last.d){zoom=Math.min(8,Math.max(.45,zoom*g.d/last.d));pan[0]+=2*dx/cv.clientWidth;pan[1]-=2*dy/cv.clientHeight}else if(panMode||e.buttons===2){pan[0]+=2*dx/cv.clientWidth;pan[1]-=2*dy/cv.clientHeight}else{yaw+=dx*.009;pitch=Math.max(-1.53,Math.min(1.53,pitch+dy*.009))}render()}last=g});function end(e){pointers.delete(e.pointerId);last=gesture()}cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.45,Math.min(8,zoom*Math.exp(-e.deltaY*.001)));render()},{passive:false});cv.addEventListener('contextmenu',e=>e.preventDefault());new ResizeObserver(render).observe(cv);render()
+})();
+</script></body></html>
