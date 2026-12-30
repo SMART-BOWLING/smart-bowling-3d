@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Муфта · почему повреждается вал</title>
+<style>*{box-sizing:border-box}html,body{margin:0;background:#f6f7f8;color:#303840;font:16px Arial,sans-serif}header{position:sticky;top:0;background:white;border-bottom:1px solid #dce0e3;padding:14px 12px;display:flex;gap:8px;align-items:center;z-index:2;font-size:14px}a{color:inherit;text-decoration:none}main{max-width:840px;margin:auto;padding:12px}.card{background:#fff;border:1px solid #dce0e3;border-radius:14px;padding:12px}h1{font-size:20px;margin:2px 0 6px}#stage{font-weight:700;color:#356b5d;margin:8px 0 3px}#desc{font-size:14px;line-height:1.45;min-height:62px;color:#55616b}canvas{display:block;width:100%;height:auto;background:#edf0f2;border-radius:10px}button{border:none;border-radius:10px;background:#e9edf0;color:#53616f;font:600 14px Arial;min-height:44px;padding:8px 12px;touch-action:manipulation}button[aria-pressed=true]{background:#d9e9e2;color:#326b59}.controls{display:flex;gap:8px;align-items:center;margin-top:12px}input{flex:1;min-width:0;accent-color:#508775}#time{font-size:13px;color:#65717c;min-width:45px;text-align:right}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}.steps button{font-size:12px;padding:5px}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:#59636c;margin:12px 0}.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}.foot{font-size:12px;color:#687581;line-height:1.45;margin:12px 0 0} @media(max-width:480px){main{padding:8px}.card{padding:9px} h1{font-size:18px}.steps button{font-size:11px}.legend{font-size:12px}}</style>
+</head><body><header><a href="../">3D-модели</a> › <a href="./">Изношенные запчасти</a> › <strong>Анимация</strong></header><main><div class="card"><h1>Заклинивание втулок муфты</h1><div id="stage"></div><div id="desc"></div><canvas id="view" width="900" height="650" aria-label="Анимация в разрезе: шестерня, латунная втулка, стальная втулка и вал"></canvas><div class="controls"><button id="play" aria-label="Пауза">Пауза</button><input type="range" id="seek" min="0" max="16" step=".02" value="0" aria-label="Ход анимации"><span id="time">0:00</span></div><div class="steps"><button data-t="0">Норма</button><button data-t="4.3">Заедание</button><button data-t="8">Износ</button><button data-t="13">Вал</button></div><div class="legend"><span><i class="dot" style="background:#92999e"></i>Шестерня</span><span><i class="dot" style="background:#b98a49"></i>Латунная втулка</span><span><i class="dot" style="background:#414951"></i>Стальная втулка</span><span><i class="dot" style="background:#bec5c9"></i>Вал</span></div><p class="foot">Учебная визуализация. Разрез неподвижен относительно камеры, детали вращаются внутри него. Геометрия и величина выработки условные; фактический износ проверяется осмотром и измерением.</p></div></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),cv=$('view'),c=cv.getContext('2d'),PI=Math.PI,T=2*PI,W=900,H=650;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));let t=0,playing=true,last=0,priorStage=-1;
+const stages=[
+ ['1. Нормальная работа','Шестерня и запрессованная латунная втулка вращаются вместе. Стальная втулка и вал остаются неподвижными.'],
+ ['2. Заклинивание','Заусенцы и выработка могут вызвать заедание между втулками. Стальная втулка начинает вращаться вместе с шестернёй.'],
+ ['3. Повреждение вала','Стальная втулка вращается на валу. Её торцевые кромки при перекосе повреждают вал, формируя кольцевые дорожки.'],
+ ['4. Осмотр вала','Шестерня и втулки скрыты для осмотра. Видны две зоны кольцевой выработки возле торцов стальной втулки.']
+];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),unit=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const cam=unit([.94,-.33,.12]),right=unit([-.0+0.33,.94,0]),up=unit(cross(cam,right)),roll=.16,cs=Math.cos(roll),sn=Math.sin(roll),k=9.0;
+const p=(r,a,y,zoff=0)=>[r*Math.sin(a),y-21,r*Math.cos(a)+zoff],proj=v=>{const x=dot(v,right),y=dot(v,up);return [W/2+k*(x*cs-y*sn),291-k*(x*sn+y*cs)]};
+let faces=[];
+const rgba=(col,br,alpha)=>'rgba('+col.map(x=>Math.round(clamp(x*br,0,255))).join(',')+','+alpha+')';
+function polygon(v,col,n,alpha=1,detail=0){const depth=v.reduce((s,x)=>s+dot(x,cam),0)/v.length;const light=unit([.5,-.4,.85]);let b=.77+.32*dot(n,light)+.19*Math.pow(Math.max(0,dot(n,unit(add(cam,light)))),8)+detail;faces.push({v,depth,fill:rgba(col,b,alpha)})}
+function radial(a,s=1){return [s*Math.sin(a),0,s*Math.cos(a)]}
+const gear=[154,161,168],bronze=[180,126,65],steel=[66,75,85],shaft=[188,196,202];
+function tube(r0,r1,y0,y1,col,angle,alpha,half=true,profile=null,zoff=0,marks=false,ends=true){
+ const lo=half?PI:0,hi=T,N=half?72:48;
+ const R=(a,y)=>profile?profile(a,y):r1;
+ for(let i=0;i<N;i++){const a=lo+(hi-lo)*i/N,b=lo+(hi-lo)*(i+1)/N,m=(a+b)/2,ra=R(a,y0),rb=R(b,y0),rc=R(b,y1),rd=R(a,y1);
+  const striped=marks?.055*Math.cos(7*(m-angle))+.035*Math.cos(15*(m-angle)):0;
+  polygon([p(ra,a,y0,zoff),p(rb,b,y0,zoff),p(rc,b,y1,zoff),p(rd,a,y1,zoff)],col,radial(m),alpha,striped);
+  if(r0>0)polygon([p(r0,a,y0,zoff),p(r0,b,y0,zoff),p(r0,b,y1,zoff),p(r0,a,y1,zoff)],col,radial(m,-1),alpha,striped);
+  for(const [y,rr,rs,sg] of (ends?[[y0,ra,rb,-1],[y1,rd,rc,1]]:[])) {
+    const marker=marks&&Math.cos(m-angle)>.974?.36:0;
+    polygon([p(r0,a,y,zoff),p(rr,a,y,zoff),p(rs,b,y,zoff),p(r0,b,y,zoff)],col,[0,sg,0],alpha,striped+marker);
+  }
+ }
+ if(half)for(const a of [lo,hi])polygon([p(r0,a,y0,zoff),p(R(a,y0),a,y0,zoff),p(R(a,y1),a,y1,zoff),p(r0,a,y1,zoff)],col,[1,0,0],alpha,.18);
+}
+function tooth(a,phase) {let f=((a-phase)*16/T+.5)%1;if(f<0)f+=1;f=Math.abs(f-.5);return 15.3+3.7*clamp((.36-f)/.14);}
+function line(points,color,w=2){c.strokeStyle=color;c.lineWidth=w;c.beginPath();points.forEach((v,i)=>{const [x,y]=proj(v);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()}
+function ring(y,r,col,w=3){const pts=[];for(let i=0;i<=72;i++)pts.push(p(r,T*i/72,y));line(pts,col,w)}
+function roundRect(x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
+function text(x,y,s,size=21,col='#303840',align='left',weight='600'){c.font=weight+' '+size+'px Arial';c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)}
+function marker(x,y,tx,ty,col,label,align='left'){c.strokeStyle=col;c.lineWidth=2.8;c.beginPath();c.moveTo(x,y);c.lineTo(tx,ty);c.stroke();c.beginPath();c.arc(x,y,5,0,T);c.fillStyle=col;c.fill();if(label)text(tx+(align==='left'?8:-8),ty,label,19,col,align)}
+function motionIcon(x,y,rotating,phase,col,label){c.save();c.translate(x,y);c.beginPath();c.arc(0,0,22,0,T);c.strokeStyle='#cad1d5';c.lineWidth=3;c.stroke();if(rotating){let a=phase;c.strokeStyle=col;c.lineWidth=5;c.beginPath();c.arc(0,0,22,a,a+4.8);c.stroke();const b=a+4.8,xx=22*Math.cos(b),yy=22*Math.sin(b);c.fillStyle=col;c.beginPath();c.moveTo(xx,yy);c.lineTo(xx-12*Math.cos(b-.8),yy-12*Math.sin(b-.8));c.lineTo(xx-12*Math.cos(b+1.0),yy-12*Math.sin(b+1.0));c.fill()}else{c.fillStyle=col;c.fillRect(-8,-8,16,16)}c.restore();text(x,y+43,label,19,'#44515a','center','600');text(x,y+68,rotating?'ВРАЩАЕТСЯ':'СТОИТ',16,rotating?col:'#697580','center','700')}
+function ease(q){q=clamp(q);return q*q*(3-2*q)}
+function phaseAt(t){return {gear: t*1.77,sleeve:Math.max(0,t-4.8)*1.77,wear:ease((t-7.2)/3.9),stage:t<4?0:t<7.2?1:t<12?2:3,hide:ease((t-12)/1.2)}}
+function draw(){
+ const v=phaseAt(t),alpha=1-v.hide,damage=v.wear;faces=[];c.fillStyle='#edf0f2';c.fillRect(0,0,W,H);
+ const shad=c.createRadialGradient(450,350,15,450,350,340);shad.addColorStop(0,'#cbd2d6');shad.addColorStop(1,'#edf0f2');c.fillStyle=shad;c.fillRect(0,0,W,490);
+ // A fixed longitudinal section exposes all nested concentric components. 
+ // Outer gear and bronze rotate together; sleeve only rotates after seizure.
+ if(alpha>.005){
+   tube(11.14,19.05,1.2,15.9,gear,v.gear,alpha,true,(a)=>tooth(a,v.gear),0,true);
+   tube(11.14,13.8,15.9,42.4,gear,v.gear,alpha,true,null,0,true);
+   tube(9.55,11.14,1.2,42.4,bronze,v.gear,alpha,true,null,0,true);
+   tube(9.55,13.55,0,1.2,bronze,v.gear,alpha,true,null,0,true);
+   tube(8.0,9.48,0.55,41.9,steel,v.sleeve,alpha,true,null,0,true);
+ }
+ // Shaft never rotates. The shallow grooves are fixed on the shaft and grow
+ // only after the sleeve starts slipping; exaggerated for teaching clarity.
+ const centers=[1.05,1.55,2.05,40.35,40.94,41.48];
+ const ys=damage<.002?[-17,61.2]:[-17,61.2,...centers.flatMap(y=>[y-.26,y-.08,y+.08,y+.26])].sort((a,b)=>a-b);
+ const rr=y=>7.92-damage*.36*centers.reduce((s,n)=>s+Math.exp(-Math.pow((y-n)/.18,2)),0);
+ for(let j=0;j<ys.length-1;j++){let a=ys[j],b=ys[j+1],m=(a+b)/2,r=rr(m),f=damage*centers.reduce((s,n)=>s+Math.exp(-Math.pow((m-n)/.23,2)),0);const cl=shaft.map(x=>x*(1-.27*clamp(f)));tube(0,r,a,b,cl,0,1,false,(q,y)=>rr(y),0,false,j===0||j===ys.length-2)}
+ // Draw with painter ordering; depth is measured along the view vector.
+ faces.sort((a,b)=>a.depth-b.depth);for(const f of faces){c.fillStyle=f.fill;c.beginPath();f.v.forEach((v,i)=>{let [x,y]=proj(v);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fill();if(!f.fill.endsWith(',1)'))continue;c.strokeStyle=f.fill;c.lineWidth=.6;c.stroke()}
+ // A stationary reference stripe on the shaft makes its lack of rotation clear.
+ line([p(7.96,PI/2,-15),p(7.96,PI/2,-9)],'#58656d',4);
+ if(v.stage===1||v.stage===2){let pulse=.55+.45*Math.sin(t*8);for(let y of [.65,41.75]){const tip=proj(p(8.2,0,y));const rim=proj(p(9.2,0,y));c.strokeStyle='#b74b31';c.lineWidth=5;c.beginPath();c.moveTo(rim[0],rim[1]);c.lineTo(tip[0],tip[1]);c.stroke();const P=proj(p(8.5,PI/2,y));c.strokeStyle='rgba(185,72,41,'+(.45+.35*pulse)+')';c.lineWidth=3;c.beginPath();c.arc(P[0],P[1],18+4*pulse,0,T);c.stroke()} if(v.stage===1)text(450,454,'Заусенцы на кромках втулок',21,'#a44632','center') }
+ if(v.stage===3){text(450,64,'Кольцевая выработка у торцов',25,'#a44632','center');for(let y of [1.5,41]){const pos=proj(p(7.92,PI/2,y));c.strokeStyle='#b74b31';c.lineWidth=3;c.beginPath();c.ellipse(pos[0],pos[1],40,53,-.22,0,T);c.stroke();marker(pos[0],pos[1]-20, y<20?118:695,110,'#a44632','', 'left')}}
+ else {
+  let A=proj(p(17.8,0,9)),B=proj(p(10.4,0,28)),D=proj(p(8.8,0,35)),E=proj(p(7.8,PI/2,56));
+  marker(A[0],A[1],110,52,'#59646d','Шестерня');
+  marker(B[0],B[1],550,75,'#98632b','Латунь');
+  marker(D[0],D[1],670,147,'#3d4a55','Стальная втулка');
+  marker(E[0],E[1],730,388,'#63717d','Вал');
+ }
+ c.fillStyle='#fff';c.fillRect(0,490,W,160);c.fillStyle='#d7dde0';c.fillRect(0,490,W,1);
+ const motion=v.stage!==3;
+ motionIcon(150,537,motion,v.gear,'#397b66','Шестерня + латунь');
+ motionIcon(450,537,motion&&t>=4.8,v.sleeve,t>=4.8?'#b14f35':'#397b66','Стальная втулка');
+ motionIcon(750,537,false,0,'#54616b','Вал');
+ if(v.stage!==priorStage){priorStage=v.stage;$('stage').textContent=stages[v.stage][0];$('stage').style.color=v.stage===0?'#356b5d':v.stage===3?'#53616c':'#a34d35';$('desc').textContent=stages[v.stage][1];document.querySelectorAll('[data-t]').forEach((b,i)=>b.setAttribute('aria-pressed',i===v.stage?'true':'false'))}
+ $('seek').value=t;$('time').textContent='0:'+String(Math.floor(t)).padStart(2,'0');
+}
+function loop(now){if(!last)last=now;if(playing){t=(t+Math.min(.12,(now-last)/1000))%16;draw()}last=now;requestAnimationFrame(loop)}
+function go(s){t=clamp(s,0,15.98);draw()}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Пауза':'Старт';$('play').setAttribute('aria-label',playing?'Пауза':'Старт')};
+$('seek').oninput=e=>go(Number(e.target.value));document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>go(Number(b.dataset.t)));
+window.wearDemo={go,phaseAt,draw,pause(){playing=false;$('play').textContent='Старт'}};
+draw();requestAnimationFrame(loop);
+})();
+</script></body></html>
