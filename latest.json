@@ -1,10 +1,10 @@
 {
-  "version": "20261230-belt-guard-fit",
-  "catalog": "releases/20261230-belt-guard-fit/catalog.json",
-  "viewer": "releases/20261230-belt-guard-fit/js/models-3d.js",
-  "atlas": "releases/20261230-belt-guard-fit/assets/models3d-preview.webp",
-  "ui": "releases/20261230-belt-guard-fit/app.js",
-  "style": "releases/20261230-belt-guard-fit/style.css",
+  "version": "20261230-fast-exploded-distributor",
+  "catalog": "releases/20261230-fast-exploded-distributor/catalog.json",
+  "viewer": "releases/20261230-fast-exploded-distributor/js/models-3d.js",
+  "atlas": "releases/20261230-fast-exploded-distributor/assets/models3d-preview.webp",
+  "ui": "releases/20261230-fast-exploded-distributor/app.js",
+  "style": "releases/20261230-fast-exploded-distributor/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
