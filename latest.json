@@ -1,10 +1,10 @@
 {
-  "version": "20261230-telearm-belt-motion-fast",
-  "catalog": "releases/20261230-telearm-belt-motion-fast/catalog.json",
-  "viewer": "releases/20261230-telearm-belt-motion-fast/js/models-3d.js",
-  "atlas": "releases/20261230-telearm-belt-motion-fast/assets/models3d-preview.webp",
-  "ui": "releases/20261230-telearm-belt-motion-fast/app.js",
-  "style": "releases/20261230-telearm-belt-motion-fast/style.css",
+  "version": "20261230-belt-guard-fit",
+  "catalog": "releases/20261230-belt-guard-fit/catalog.json",
+  "viewer": "releases/20261230-belt-guard-fit/js/models-3d.js",
+  "atlas": "releases/20261230-belt-guard-fit/assets/models3d-preview.webp",
+  "ui": "releases/20261230-belt-guard-fit/app.js",
+  "style": "releases/20261230-belt-guard-fit/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
