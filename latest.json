@@ -1,10 +1,10 @@
 {
-  "version": "20261230-roller-profile",
-  "catalog": "releases/20261230-roller-profile/catalog.json",
-  "viewer": "releases/20261230-roller-profile/js/models-3d.js",
-  "atlas": "releases/20261230-roller-profile/assets/models3d-preview.webp",
-  "ui": "releases/20261230-roller-profile/app.js",
-  "style": "releases/20261230-roller-profile/style.css",
+  "version": "20261230-roller-edge-chip",
+  "catalog": "releases/20261230-roller-edge-chip/catalog.json",
+  "viewer": "releases/20261230-roller-edge-chip/js/models-3d.js",
+  "atlas": "releases/20261230-roller-edge-chip/assets/models3d-preview.webp",
+  "ui": "releases/20261230-roller-edge-chip/app.js",
+  "style": "releases/20261230-roller-edge-chip/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
