@@ -1,10 +1,10 @@
 {
-  "version": "20261230-carriage-rod-clearance",
-  "catalog": "releases/20261230-carriage-rod-clearance/catalog.json",
-  "viewer": "releases/20261230-carriage-rod-clearance/js/models-3d.js",
-  "atlas": "releases/20261230-carriage-rod-clearance/assets/models3d-preview.webp",
-  "ui": "releases/20261230-carriage-rod-clearance/app.js",
-  "style": "releases/20261230-carriage-rod-clearance/style.css",
+  "version": "20261230-carriage-axis-trip-motion",
+  "catalog": "releases/20261230-carriage-axis-trip-motion/catalog.json",
+  "viewer": "releases/20261230-carriage-axis-trip-motion/js/models-3d.js",
+  "atlas": "releases/20261230-carriage-axis-trip-motion/assets/models3d-preview.webp",
+  "ui": "releases/20261230-carriage-axis-trip-motion/app.js",
+  "style": "releases/20261230-carriage-axis-trip-motion/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
