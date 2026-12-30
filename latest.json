@@ -1,10 +1,10 @@
 {
-  "version": "20261230-telearm-belt-clearance",
-  "catalog": "releases/20261230-telearm-belt-clearance/catalog.json",
-  "viewer": "releases/20261230-telearm-belt-clearance/js/models-3d.js",
-  "atlas": "releases/20261230-telearm-belt-clearance/assets/models3d-preview.webp",
-  "ui": "releases/20261230-telearm-belt-clearance/app.js",
-  "style": "releases/20261230-telearm-belt-clearance/style.css",
+  "version": "20261230-telearm-belt-motion-fast",
+  "catalog": "releases/20261230-telearm-belt-motion-fast/catalog.json",
+  "viewer": "releases/20261230-telearm-belt-motion-fast/js/models-3d.js",
+  "atlas": "releases/20261230-telearm-belt-motion-fast/assets/models3d-preview.webp",
+  "ui": "releases/20261230-telearm-belt-motion-fast/app.js",
+  "style": "releases/20261230-telearm-belt-motion-fast/style.css",
   "count": 151,
   "working": {
     "url": "https://gntmfiuqvjyfhgjrqxim.supabase.co",
